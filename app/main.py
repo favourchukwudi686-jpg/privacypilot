@@ -13,6 +13,7 @@ from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 APP_NAME = "PrivacyPilot"
@@ -26,6 +27,9 @@ app = FastAPI(
 )
 
 PUBLIC_ROOT = Path(__file__).resolve().parent.parent
+
+app.mount("/runtime", StaticFiles(directory=PUBLIC_ROOT / "runtime"), name="runtime")
+app.mount("/web", StaticFiles(directory=PUBLIC_ROOT / "web"), name="web")
 
 @app.middleware("http")
 async def public_agent_artifact_cors(request: Request, call_next):
