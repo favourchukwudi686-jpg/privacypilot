@@ -76,11 +76,13 @@ def require_api_key(x_api_key: str | None) -> None:
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 
-def audit(db: sqlite3.Connection, passport_id: str | None, event_type: str, details: dict[str, Any]) -> None:
+def audit(db: sqlite3.Connection, passport_id: str | None, event_type: str, details: dict[str, Any]) -> str:
+    event_id = str(uuid.uuid4())
     db.execute(
         "INSERT INTO audit_events(id,passport_id,event_type,details_json,created_at) VALUES(?,?,?,?,?)",
-        (str(uuid.uuid4()), passport_id, event_type, json.dumps(details), now().isoformat()),
+        (event_id, passport_id, event_type, json.dumps(details), now().isoformat()),
     )
+    return event_id
 
 
 class PassportCreate(BaseModel):
@@ -101,6 +103,7 @@ class DataRequest(BaseModel):
 
 class ConsentDecision(BaseModel):
     passport_id: str
+    inspection_id: str
     destination: str
     purpose: str
     approved_fields: list[str] = Field(default_factory=list)
@@ -171,11 +174,12 @@ def inspect_request(payload: DataRequest, x_api_key: str | None = Header(default
         preferences = json.loads(row["preferences_json"])
         minimal = minimise(payload.requested_fields, preferences)
         removed = [field for field in payload.requested_fields if field not in minimal]
-        audit(db, payload.passport_id, "request.inspected", {
+        inspection_id = audit(db, payload.passport_id, "request.inspected", {
             "destination": payload.destination, "purpose": payload.purpose,
             "requested_fields": payload.requested_fields, "recommended_fields": minimal,
         })
     return {
+        "inspection_id": inspection_id,
         "passport_id": payload.passport_id,
         "destination": payload.destination,
         "purpose": payload.purpose,
@@ -198,16 +202,21 @@ def decide_consent(payload: ConsentDecision, x_api_key: str | None = Header(defa
         if passport is None:
             raise HTTPException(status_code=404, detail="Passport not found")
         if status == "approved":
-            # Approval cannot expand beyond the latest explicit recommendation for the same destination/purpose.
-            latest = db.execute(
-                "SELECT details_json FROM audit_events WHERE passport_id=? AND event_type='request.inspected' ORDER BY created_at DESC LIMIT 1",
-                (payload.passport_id,),
+            # Bind approval to the exact inspection, not merely the most recent request.
+            inspection = db.execute(
+                "SELECT details_json,created_at FROM audit_events WHERE id=? AND passport_id=? AND event_type='request.inspected'",
+                (payload.inspection_id, payload.passport_id),
             ).fetchone()
-            if latest is None:
-                raise HTTPException(status_code=409, detail="Inspect a request before approving consent")
-            details = json.loads(latest["details_json"])
+            if inspection is None:
+                raise HTTPException(status_code=409, detail="A valid inspection is required before approval")
+            inspected_at = datetime.fromisoformat(inspection["created_at"])
+            if now() - inspected_at > timedelta(minutes=10):
+                raise HTTPException(status_code=409, detail="Inspection expired; inspect the request again")
+            details = json.loads(inspection["details_json"])
             if details.get("destination") != payload.destination or details.get("purpose") != payload.purpose:
-                raise HTTPException(status_code=409, detail="Consent must match the inspected destination and purpose")
+                raise HTTPException(status_code=409, detail="Consent must match the exact inspected destination and purpose")
+            if len(payload.approved_fields) != len(set(payload.approved_fields)):
+                raise HTTPException(status_code=400, detail="Duplicate approved fields are not allowed")
             recommended = set(details.get("recommended_fields", []))
             if not set(payload.approved_fields).issubset(recommended):
                 raise HTTPException(status_code=400, detail="Approved fields exceed the recommended minimum")
