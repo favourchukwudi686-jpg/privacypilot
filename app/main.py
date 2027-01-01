@@ -4,6 +4,9 @@ import os
 import sqlite3
 import json
 import uuid
+import secrets
+import hashlib
+import hmac
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -40,6 +43,7 @@ def init_db() -> None:
         CREATE TABLE IF NOT EXISTS passports (
             id TEXT PRIMARY KEY,
             owner_id TEXT NOT NULL,
+            token_hash TEXT,
             preferences_json TEXT NOT NULL,
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
@@ -63,6 +67,10 @@ def init_db() -> None:
             created_at TEXT NOT NULL
         );
         """)
+        # Safe additive migration for databases created before per-passport credentials.
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(passports)").fetchall()}
+        if "token_hash" not in columns:
+            db.execute("ALTER TABLE passports ADD COLUMN token_hash TEXT")
 
 
 @app.on_event("startup")
@@ -74,6 +82,19 @@ def require_api_key(x_api_key: str | None) -> None:
     # Configure a key in production. Local development may run without one.
     if API_KEY and x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
+
+def token_digest(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def require_passport_token(db: sqlite3.Connection, passport_id: str, token: str | None) -> None:
+    row = db.execute("SELECT token_hash FROM passports WHERE id=?", (passport_id,)).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Passport not found")
+    stored = row["token_hash"]
+    if not token or not stored or not hmac.compare_digest(stored, token_digest(token)):
+        raise HTTPException(status_code=403, detail="Valid passport credential required")
 
 
 def audit(db: sqlite3.Connection, passport_id: str | None, event_type: str, details: dict[str, Any]) -> str:
@@ -120,20 +141,22 @@ def health() -> dict[str, str]:
 def create_passport(payload: PassportCreate, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     passport_id = str(uuid.uuid4())
+    passport_token = secrets.token_urlsafe(32)
     timestamp = now().isoformat()
     with connect() as db:
         db.execute(
-            "INSERT INTO passports(id,owner_id,preferences_json,created_at,updated_at) VALUES(?,?,?,?,?)",
-            (passport_id, payload.owner_id, json.dumps(payload.preferences), timestamp, timestamp),
+            "INSERT INTO passports(id,owner_id,token_hash,preferences_json,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+            (passport_id, payload.owner_id, token_digest(passport_token), json.dumps(payload.preferences), timestamp, timestamp),
         )
         audit(db, passport_id, "passport.created", {"owner_id": payload.owner_id})
-    return {"id": passport_id, "owner_id": payload.owner_id, "preferences": payload.preferences, "created_at": timestamp}
+    return {"id": passport_id, "owner_id": payload.owner_id, "passport_token": passport_token, "preferences": payload.preferences, "created_at": timestamp}
 
 
 @app.get("/api/passports/{passport_id}")
-def get_passport(passport_id: str, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
+def get_passport(passport_id: str, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     with connect() as db:
+        require_passport_token(db, passport_id, x_passport_token)
         row = db.execute("SELECT * FROM passports WHERE id=?", (passport_id,)).fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Passport not found")
@@ -141,10 +164,11 @@ def get_passport(passport_id: str, x_api_key: str | None = Header(default=None))
 
 
 @app.put("/api/passports/{passport_id}")
-def update_passport(passport_id: str, payload: PassportUpdate, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
+def update_passport(passport_id: str, payload: PassportUpdate, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     timestamp = now().isoformat()
     with connect() as db:
+        require_passport_token(db, passport_id, x_passport_token)
         row = db.execute("SELECT id FROM passports WHERE id=?", (passport_id,)).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="Passport not found")
@@ -165,9 +189,10 @@ def minimise(requested: list[str], preferences: dict[str, Any]) -> list[str]:
 
 
 @app.post("/api/inspect")
-def inspect_request(payload: DataRequest, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
+def inspect_request(payload: DataRequest, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     with connect() as db:
+        require_passport_token(db, payload.passport_id, x_passport_token)
         row = db.execute("SELECT preferences_json FROM passports WHERE id=?", (payload.passport_id,)).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="Passport not found")
@@ -192,12 +217,13 @@ def inspect_request(payload: DataRequest, x_api_key: str | None = Header(default
 
 
 @app.post("/api/consents", status_code=201)
-def decide_consent(payload: ConsentDecision, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
+def decide_consent(payload: ConsentDecision, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     consent_id = str(uuid.uuid4())
     timestamp = now()
     status = "approved" if payload.decision == "approve" else "rejected"
     with connect() as db:
+        require_passport_token(db, payload.passport_id, x_passport_token)
         passport = db.execute("SELECT id FROM passports WHERE id=?", (payload.passport_id,)).fetchone()
         if passport is None:
             raise HTTPException(status_code=404, detail="Passport not found")
@@ -238,13 +264,14 @@ def decide_consent(payload: ConsentDecision, x_api_key: str | None = Header(defa
 
 
 @app.post("/api/consents/{consent_id}/revoke")
-def revoke_consent(consent_id: str, x_api_key: str | None = Header(default=None)) -> dict[str, str]:
+def revoke_consent(consent_id: str, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, str]:
     require_api_key(x_api_key)
     timestamp = now().isoformat()
     with connect() as db:
         row = db.execute("SELECT passport_id,status FROM consents WHERE id=?", (consent_id,)).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="Consent not found")
+        require_passport_token(db, row["passport_id"], x_passport_token)
         if row["status"] != "approved":
             raise HTTPException(status_code=409, detail="Only approved consent can be revoked")
         db.execute("UPDATE consents SET status='revoked',updated_at=? WHERE id=?", (timestamp, consent_id))
@@ -253,9 +280,10 @@ def revoke_consent(consent_id: str, x_api_key: str | None = Header(default=None)
 
 
 @app.get("/api/passports/{passport_id}/history")
-def consent_history(passport_id: str, x_api_key: str | None = Header(default=None)) -> dict[str, Any]:
+def consent_history(passport_id: str, x_api_key: str | None = Header(default=None), x_passport_token: str | None = Header(default=None)) -> dict[str, Any]:
     require_api_key(x_api_key)
     with connect() as db:
+        require_passport_token(db, passport_id, x_passport_token)
         exists = db.execute("SELECT id FROM passports WHERE id=?", (passport_id,)).fetchone()
         if exists is None:
             raise HTTPException(status_code=404, detail="Passport not found")
