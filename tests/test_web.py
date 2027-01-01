@@ -45,3 +45,17 @@ def test_public_artifacts_support_cross_origin_preflight():
     )
     assert response.status_code == 200
     assert response.headers["access-control-allow-origin"] == "*"
+
+
+def test_browser_runtime_and_site_modules_are_served():
+    for path in (
+        "/web/site.js",
+        "/runtime/index.js",
+        "/runtime/engine.js",
+        "/runtime/runner.js",
+        "/runtime/sandbox-worker.js",
+        "/runtime/generated/agent-runner.bundle.js",
+    ):
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert len(response.content) > 100, path
