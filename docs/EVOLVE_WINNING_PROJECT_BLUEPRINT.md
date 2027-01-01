@@ -781,3 +781,30 @@ The official Sui announcement names 16 track winners and 10 university award rec
 Start with a non-financial implementation: typed capability manifests, a separate permission-enforcing executor, intent previews, read-before-write checks, revocation tests, and tamper-evident execution receipts. Keep wallet, trading, payments, and physical-device control out of scope unless a separately reviewed product requirement and safety design justify them.
 
 *Source: Sui's official Sui Overflow 2026 winners announcement, published 27 August 2026.*
+
+
+## SANS Find Evil! 2026 — autonomous incident-response agent winners
+
+**Competition:** SANS Institute Find Evil! 2026, an adversarial practitioner evaluation of autonomous digital-forensics and incident-response agents. Ninety incident responders ran 1,775 tests against 123 finalists. SANS announced five winners on August 27, 2026. These are ranked placements, not merely gallery entries.
+
+### Verified winners
+
+1. **Mulder — 1st place.** A five-phase investigation harness: plan, execute, analyze, adversarially challenge, and report. Its logged investigation covered 11 systems and 120 GB of evidence. Key lesson: every finding should carry traceable sources, and the system should actively challenge its own conclusions.
+2. **TRUDI — 2nd place.** Uses causal reasoning across a multi-host intrusion scenario, with server-side gates and self-correction when evidence contradicts the initial briefing. Key lesson: treat initial assumptions as hypotheses, not facts; preserve a verifiable chain of reasoning and evidence.
+3. **Camel — 3rd place.** Lets an agent compose forensic logic through a typed SDK inside a sandboxed runtime. Its design traces findings to exact scripts and commands. Key lesson: typed, sandboxed tool composition can provide flexibility without granting unrestricted host access.
+4. **FindEvil — 4th place.** A Linux-focused agent that enforces read-only access in code through a static-AST gate and backs its controls with a security test suite. Key lesson: enforce safety at the execution boundary, not in natural-language instructions.
+5. **Protocol SIFT++ — 5th place.** Uses an independent adversarial skeptic that reruns tools to challenge the primary harness's findings; its reported tests resisted destructive attempts without changing evidence hashes. Key lesson: independent reproduction and integrity checks make agent claims more trustworthy.
+
+### Evolve implementation lessons
+
+- Build a **read-only investigation mode** as the default for sensitive resources. Enforce it in the executor and connector permissions, not just the agent prompt.
+- Add a **typed, allow-listed forensic/tool SDK** with schema validation, resource scoping, timeouts, and sandboxing. Never expose arbitrary shell or unrestricted host access to an agent.
+- Require **evidence-linked findings**: each claim references the exact source artifact, query/tool invocation, relevant excerpt or hash, and observation time.
+- Add an independent **Skeptic/Verifier agent** that attempts to reproduce or refute high-impact findings using separately collected evidence. It must not silently share the primary agent's conclusions as ground truth.
+- Make agents **self-correct when evidence conflicts**: preserve the original hypothesis, record contradictory observations, and explain why a conclusion changed.
+- Run adversarial evaluations against the harness: permission bypass, destructive tool requests, poisoned briefs, misleading evidence, prompt injection, and evidence tampering. Assert that protected resources remain unchanged.
+- Publish honest failure reports and uncertainty. A safe agent that refuses an unsupported conclusion is better than one that fabricates certainty.
+
+**Priority for Evolve:** implement the execution-boundary permission gate, immutable evidence hashes, and independent finding verification before expanding the number of autonomous agents. Keep destructive remediation and production changes behind explicit human approval.
+
+**Source:** SANS Institute, “SANS Names the Five Winners of Find Evil!, the Largest Practitioner Evaluation of Autonomous AI Incident Response Agents” (August 27, 2026): https://www.sans.org/press/announcements/sans-names-the-five-winners-of-find-evil-2026
