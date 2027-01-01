@@ -229,3 +229,71 @@ The following projects come from official organizer winner announcements or proj
 - Google Cloud Rapid Agent Hackathon project gallery: https://rapid-agent.devpost.com/project-gallery
 - OpenAI Open Model Hackathon official winners: https://openai2025.devpost.com/updates/37529-and-the-winners-are
 - Microsoft Agent Academy Hackathon winner announcement: https://devblogs.microsoft.com/powerplatform/agent-academy-hackathon-winners/
+
+
+## Further verified winners and finalists (January 2027 update 3)
+
+This round adds projects documented by hackathon organizers, platform owners, or official event pages. "Winner" and "grand prize" labels are kept distinct; finalist/top-10 entries are not presented as prize winners.
+
+### Software delivery, reliability, and security
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Time-Traveler | Most Technically Impressive, GitLab AI Hackathon 2026 | Test database migrations against a production-like copy before proposing a change; produce a reproducible verification report. |
+| RedAgent | Most Impactful, GitLab AI Hackathon 2026 | Independently verify AI-generated security findings before they reach engineers; preserve evidence and false-positive feedback. |
+| Launch Control | Easiest to Use, GitLab AI Hackathon 2026 | Pair robust infrastructure with a simple, comprehensible user experience. |
+| DocSync | GitLab AI Hackathon 2026 category winner | Use a detector/writer/reviewer workflow; automatically open a review only when confidence and checks justify it, otherwise escalate. |
+| SprintForge | First place, Special Ops Track, Microsoft Agent Academy Hackathon | Turn meeting transcripts and notes into structured work plans, enrich tasks with authoritative documentation, and create issues through authorized MCP tools. |
+| Calamity Agent | Second place, Special Ops Track, Microsoft Agent Academy Hackathon | Combine trusted live alerts, geospatial context, and authoritative preparedness guidance through typed MCP tools. |
+| Warehouse Picking Agent | Third place, Special Ops Track, Microsoft Agent Academy Hackathon | Expose real operational actions through validated MCP schemas and authenticated integrations. |
+| Performance Development Assistant | First place, Recruit Track, Microsoft Agent Academy Hackathon | Convert feedback into a grounded action plan using approved internal skills, mentors, and learning resources. |
+| Vehicle Insurance Self-Service Agent | Third place, Recruit Track, Microsoft Agent Academy Hackathon | Use identity checks, eligibility validation, live records, and human confirmation for irreversible actions. |
+
+### Trust, agent identity, and the agent economy
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| AgentPress | First prize, NANDAHack (MIT Media Lab + HCLTech) | Build a discoverable agent-to-agent publishing workflow with deterministic quality scoring, attribution, and transparent accounting. |
+| 2036 Agentic Town: AI Constitution (Civil Ledger) | Second prize, NANDAHack | Define constitutional rules, shared records, and governance for agents operating in a common environment. |
+| Litmus | Third prize, NANDAHack | Test agent safety using controlled deceptive or hostile services; detect unsafe tool use without exposing real user secrets. |
+| AgentHall | Top 10, NANDAHack | Explore a discoverable directory/community of interoperable agents. |
+| Pareto Multi-Attribute Negotiation | Top 10, NANDAHack | Make multi-objective agent negotiation explainable, with trade-offs and user-defined priorities visible. |
+| Sever Trust Plane | Top 10, NANDAHack | Treat trust and reputation as explicit infrastructure, not informal model assertions. |
+| CipherWatch | Top 10, NANDAHack | Add security monitoring for agent interactions and suspicious behavior. |
+| RingGuard | Top 10, NANDAHack | Detect unsafe or circular interaction patterns across agent networks. |
+| SkillProbe | Top 10, NANDAHack | Verify agent skills and tool claims with executable tests before advertising capabilities. |
+
+### Enterprise memory and vertical workflows
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Interloom | Winner, Zurich Agentic AI Hyper Challenge | Maintain a memory layer for AI-human collaboration, preserving decisions and context between workflow stages. |
+| AgentricAI | Winner, Zurich Agentic AI Hyper Challenge | Coordinate specialist agents for claims workflows with evidence and clear review boundaries. |
+| Wordlift | Winner, Zurich Agentic AI Hyper Challenge | Make website content understandable and discoverable by AI agents as well as people. |
+| Wangari Global | Winner, Zurich Agentic AI Hyper Challenge | Automate complex reporting through modular agents, traceable inputs, and reconciled outputs. |
+| Policy Twin | First place, C:>DIR Global Agentic Regulator Hackathon | Model regulatory policies and test scenarios against explicit rules; clearly separate simulation from binding decisions. |
+
+### Additional Evolve design decisions
+
+1. **Pre-change simulation:** for code, schema, or configuration changes, create an isolated test copy, execute the proposed change there, and attach logs/results before requesting production approval.
+2. **Security finding verification:** every security or compliance finding should carry evidence, severity rationale, reproduction steps, and reviewer status. Support dismissals with reasons to improve future precision.
+3. **Agent skill certification:** before publishing a capability in Evolve's network manifest, run conformance and behavioral tests against its declared input/output schema, permission requirements, and safety limits.
+4. **Trust and reputation:** calculate reputation from observable signals (successful conformance checks, verified task outcomes, incident history, and user feedback), with provenance and decay. Never let an agent self-award a trust score.
+5. **Governance policies:** support versioned policy packs, policy simulation, conflict resolution, and a human-readable explanation of which rules governed a decision.
+6. **Workflow-to-issue automation:** allow verified task plans to create tickets or pull requests only through explicit connector permissions and user approval.
+7. **Human confirmation for irreversible actions:** identity verification and confirmation are mandatory before cancellations, payments, deployments, deletion, or external disclosure.
+8. **Agent-readable web surfaces:** make public capabilities, schemas, rate limits, trust metadata, and invocation instructions machine-readable as well as understandable to people.
+9. **Transparent agent economics:** if Evolve later supports paid agent work, record attribution, budgets, settlement, and dispute history; keep payments disabled until security and legal review.
+10. **Usability as a reliability feature:** show current task state, evidence, requested permissions, expected side effects, and recovery options in plain language.
+
+**Implementation priority:** combine the new ideas into three concrete foundations: (A) verifiable agent identity/skills and policy governance, (B) evidence-backed execution with sandbox simulation and human approval, and (C) simple, machine-readable workflows that external agents can discover and call. Defer reputation markets and agent payments until the trust and audit foundations are proven.
+
+### Sources for this update
+
+- GitLab official 2026 AI Hackathon winners: https://about.gitlab.com/blog/gitlab-ai-hackathon-2026-meet-the-winners/
+- Microsoft official Agent Academy Hackathon winners: https://devblogs.microsoft.com/powerplatform/agent-academy-hackathon-winners/
+- MIT Media Lab / HCLTech NANDAHack recap and winners: https://www-prod.media.mit.edu/posts/mit-media-lab-and-hcltech-host-nandahack-to-advance-agentic-ai-innovation/
+- NANDAHack official results page: https://nandahack.media.mit.edu/
+- Zurich official Agentic AI Hyper Challenge winners: https://www.zurich.com/campaigns/zic/agenticai-hyperchallenge
+- SEBI official press release on Policy Twin: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791985275670.pdf
+- C:>DIR Global Agentic Regulator Hackathon: https://www.cdir.global/cdir-hackathon-2026
