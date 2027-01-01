@@ -297,3 +297,66 @@ This round adds projects documented by hackathon organizers, platform owners, or
 - Zurich official Agentic AI Hyper Challenge winners: https://www.zurich.com/campaigns/zic/agenticai-hyperchallenge
 - SEBI official press release on Policy Twin: https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791985275670.pdf
 - C:>DIR Global Agentic Regulator Hackathon: https://www.cdir.global/cdir-hackathon-2026
+
+
+## Further official hackathon winners researched (January 2027 update 4)
+
+This update focuses on projects described in organizer/platform winner announcements. Recognition labels distinguish grand/category winners from honorable mentions and bonuses.
+
+### Software engineering, security, and sustainable operations
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Gitdefender | Google Cloud Grand Prize, GitLab AI Hackathon 2026 | Detect code vulnerabilities, propose a fix, and open a reviewable change; keep verification and merge permissions separate. |
+| Aegis | Google Cloud Runner Up, GitLab AI Hackathon 2026 | Explain automated decisions and expose operational evidence. |
+| GraphDev | Anthropic Grand Prize, GitLab AI Hackathon 2026 | Map code dependencies and downstream impact before changes. |
+| GreenPipe | Green Agent prize, GitLab AI Hackathon 2026 | Measure CI/CD energy/carbon impact and suggest efficiency improvements. |
+| BugFlow | Sustainable Design bonus, GitLab AI Hackathon 2026 | Generate multiple candidate fixes for a defect and compare them through tests. |
+| DELTA Cyber Reasoning | Sustainable Design bonus, GitLab AI Hackathon 2026 | Use automated fuzzing to discover edge cases and create regression tests. |
+| CarbonLint | Sustainable Design bonus, GitLab AI Hackathon 2026 | Include energy-aware static analysis in software quality checks. |
+| TFGuardian | Sustainable Design bonus, GitLab AI Hackathon 2026 | Combine specialist checks, including carbon-footprint analysis. |
+| SecurityMonkey | GitLab AI Hackathon 2026 honorable mention | Inject known vulnerabilities into an isolated test branch and measure scanner detection. |
+| stregent | GitLab AI Hackathon 2026 honorable mention | Support mobile-first incident investigation and reviewable remediation. |
+| Compliance Sentinel | GitLab AI Hackathon 2026 honorable mention | Score merge requests against compliance rules and flag critical violations. |
+| Carbon Tracker | GitLab AI Hackathon 2026 honorable mention | Calculate pipeline-job carbon impact and attach optimization advice. |
+| RepoWarden | GitLab AI Hackathon 2026 honorable mention | Preserve the intent behind code as a living specification. |
+| MR Compliance Auditor | GitLab AI Hackathon 2026 honorable mention | Collect evidence across changes and map it to compliance controls. |
+
+### Cloud operations, multi-agent intelligence, and data integrity
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| ASTRA | Best Multi-Agent System, Microsoft AI Dev Days Hackathon 2026 | Coordinate monitoring and risk-aware recommendations; constrain automated external actions. |
+| TrafficIQ | Best Microsoft Foundry Project, Microsoft AI Dev Days Hackathon 2026 | Combine live signals with operational context to improve routing and scheduling. |
+| NimbusIQ | Best Azure Integration, Microsoft AI Dev Days Hackathon 2026 | Inventory authorized cloud resources, detect configuration drift, and prioritize reliability/cost improvements. |
+| Meister ProPR | Best Enterprise Solution, Microsoft AI Dev Days Hackathon 2026 | Integrate security and compliance review into pull requests. |
+| AI-Driven Multi-Agent Triage System | Best Bedrock AgentCore Implementation, AWS AI Agent Global Hackathon | Triage incoming work with specialist agents and traceable routing. |
+| Oratio | Best Amazon Bedrock Application, AWS AI Agent Global Hackathon | Build a focused application around a grounded agent workflow. |
+| Compliance Guardian | Best Amazon Q Application, AWS AI Agent Global Hackathon | Turn policy and knowledge sources into explainable compliance assistance. |
+| Drishti AI Navigator | Best Amazon Nova Act Integration, AWS AI Agent Global Hackathon | Navigate real browser interfaces and report observed outcomes. |
+| AgentShell | Best Strands SDK Implementation, AWS AI Agent Global Hackathon | Make agent tools modular, composable, and testable. |
+| Culprit | Production ML challenge winner, Build with DataHub: The Agent Hackathon | Trace model degradation through ML/data lineage and quantify downstream impact. |
+| ContextSeal | Honorable mention, Build with DataHub: The Agent Hackathon | Certify schema changes against lineage, observed usage, policy version, and human approval. |
+| RippleProof | Honorable mention, Build with DataHub: The Agent Hackathon | Prove dependent-code migrations build and test rollback in an isolated environment. |
+
+### New Evolve engineering decisions
+
+1. **Code-change verification pipeline:** detect → explain → propose patch → run isolated tests → produce evidence bundle → request approval → open review. No autonomous merge or production deploy by default.
+2. **Adversarial security evaluation:** add isolated vulnerability injection, fuzzing, tool-permission tests, prompt-injection tests, and scanner detection metrics. Never run destructive tests against production.
+3. **Dependency and lineage graph:** map agent tools, data sources, APIs, repositories, and downstream consumers; show evidence for affected components before a change.
+4. **Cloud hygiene agent:** inventory only authorized resources, detect drift, and report reliability/cost risks. Remediation requires scoped approval and rollback instructions.
+5. **Data/ML integrity monitoring:** track schema, freshness, volume, distribution, and model-quality signals; connect anomalies to upstream lineage and quantify impact where evidence permits.
+6. **Living system specification:** link architecture and policy rationale to code, tests, owners, and dates; mark stale or unverified statements.
+7. **Sustainability telemetry:** measure actual agent/model calls, runtime, and resource use where observable; label estimates separately from measurements.
+8. **Mobile-first operations:** make status, approval prompts, evidence, and incident triage usable on phones without weakening authorization.
+9. **Review workflow integration:** create pull requests/issues only through authorized connectors, with approval, test evidence, and correlation IDs.
+10. **Browser action evidence:** record observed page state, target domain, action, and resulting state. If the outcome cannot be verified, report uncertainty rather than success.
+
+**Build priority update:** implement the evidence bundle and verification runner as shared infrastructure. Reuse it for browser actions, code patches, compliance reviews, cloud recommendations, and data-quality investigations.
+
+### Sources for this update
+
+- GitLab official 2026 AI Hackathon winners and honorable mentions: https://about.gitlab.com/blog/gitlab-ai-hackathon-2026-meet-the-winners/
+- Microsoft official AI Dev Days Hackathon winners: https://techcommunity.microsoft.com/blog/azure-events/announcing-the-ai-dev-days-hackathon-winners/4513528
+- AWS official AI Agent Global Hackathon winners: https://aws-agent-hackathon.devpost.com/updates/38140-congratulations-to-the-winners-of-the-aws-ai-agent-global-hackathon
+- DataHub official Build with DataHub: The Agent Hackathon winners: https://datahub.com/blog/meet-the-winners-of-build-with-datahub-the-agent-hackathon/
