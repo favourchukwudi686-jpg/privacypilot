@@ -88,3 +88,16 @@ def test_optional_peer_link_is_consent_gated_and_private_by_default():
     assert "privacy_rights_advisor" in front["tools"]
     assert "never include passport IDs" in front["instructions"]
     assert "public manifest to validate the URL" in front["instructions"]
+
+
+
+def test_default_inference_requires_server_key(monkeypatch):
+    import app.main as main
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    response = client.post("/default-llm/v1/chat/completions", json={
+        "model": "ignored",
+        "messages": [{"role": "user", "content": "hello"}],
+        "stream": True,
+    })
+    assert response.status_code == 503
+    assert "not configured" in response.json()["detail"]
