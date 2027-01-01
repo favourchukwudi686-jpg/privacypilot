@@ -19,7 +19,6 @@ export async function registerActions(actions) {
     description: "Read the current passport's recent audit history and privacy events. Never returns the passport credential.",
     effect: "read",
     inputSchema: { type: "object", properties: {}, required: [], additionalProperties: false },
-    outputSchema: { type: "object", properties: { passport_id: { type: "string" }, events: { type: "array", items: { type: "object", properties: {}, required: [] } } }, required: ["passport_id", "events"] },
     execute: async () => {
       const { passportId } = passportHeaders();
       if (!passportId) throw new Error("No passport is active.");
