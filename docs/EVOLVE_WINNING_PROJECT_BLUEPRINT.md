@@ -808,3 +808,51 @@ Start with a non-financial implementation: typed capability manifests, a separat
 **Priority for Evolve:** implement the execution-boundary permission gate, immutable evidence hashes, and independent finding verification before expanding the number of autonomous agents. Keep destructive remediation and production changes behind explicit human approval.
 
 **Source:** SANS Institute, “SANS Names the Five Winners of Find Evil!, the Largest Practitioner Evaluation of Autonomous AI Incident Response Agents” (August 27, 2026): https://www.sans.org/press/announcements/sans-names-the-five-winners-of-find-evil-2026
+
+
+## Additional verified agentic AI competition winners — 2026
+
+This section adds projects not previously catalogued in this blueprint. Award labels are kept faithful to the organizers' announcements; where the organizer names category winners without ranking them, no numerical placement is implied.
+
+### Solo.io 2026 Hackathon for MCP & AI Agents
+
+Official organizer announcement: May 6, 2026.
+
+- **Frugalia — Building Cool Agents track winner.** An agentic FinOps platform using kagent, kgateway, and kmcp to detect, analyze, and resolve infrastructure waste in Kubernetes clusters.
+- **Kubernetes-native multi-cluster inventory controller — Explore agentregistry track winner.** A controller for enterprise AI infrastructure inventory across clusters.
+- **Vision agent with accessibility/ASL mode — MCP & AI Agents Starter track winner.** A webcam-enabled agent that transforms captured images into augmented media and supports American Sign Language mode.
+- **agentgateway open-source contributions — Open Source Contributions track winner.** Nine substantial pull requests moved agentgateway toward an identity-aware agent control plane, including identity at the edge and improved execution observability.
+- **AI-powered Kubernetes-native MCP governance — Secure & Govern MCP track winner.** Monitors agentgateway and kagent resources, scores security posture, and provides AI-assisted risk analysis.
+
+**Evolve lessons:** add infrastructure cost and resource budgets to agent action policies; build a registry/inventory of agents, tools, versions, and permissions; make accessibility a first-class interface requirement; propagate authenticated identity through the gateway; and continuously assess MCP server posture. Enforce authentication and authorization at the protocol/gateway boundary rather than trusting agent prompts.
+
+### Microsoft Agents League 2026 — overall champion
+
+- **Afterlogin: The Hunt — Best Overall, $15,000 Grand Prize; Creative Apps track.** A single engine powers both a cinematic security operations centre experience and a coached SOC training simulation.
+
+**Evolve lessons:** use one dependable execution engine for multiple user experiences; turn security workflows into guided training and simulation; make complex agent activity understandable to operators. Keep the underlying action and evidence model consistent across both experiences.
+
+### Zurich Agentic AI Hyper Challenge — announced winners
+
+Zurich's official winners page names these winners by focus area without assigning numbered placements:
+
+- **Interloom — Underwriting winner.** A memory layer for AI-human collaboration and agentic outcomes.
+- **AgentricAI — Claims winner.** Multi-agent intelligence for travel claims.
+- **Wordlift — Marketing & Sales winner.** Improves how Zurich is discovered and understood in AI and web search.
+- **Wangari Global — Finance winner.** Modular agents for complex financial reporting.
+
+**Evolve lessons:** memory should preserve provenance, freshness, and human decisions; multi-agent workflows should have explicit handoffs and accountable owners; agent discovery should expose structured, machine-readable descriptions; and finance/reporting workflows need traceable source data and reconciliation before outputs are trusted.
+
+### Implementation priorities from this batch
+
+1. Add an agent/tool inventory with signed identity, version, capabilities, owner, and permission scopes.
+2. Enforce identity, authentication, and authorization at the gateway and tool boundary.
+3. Add per-task compute, time, and monetary budgets with a hard stop on exhaustion.
+4. Add memory provenance and human-decision records to collaborative workflows.
+5. Expose accessible interaction modes and operator-facing explanations of agent actions.
+6. Evaluate MCP servers and connectors continuously, including negative tests for permission bypass.
+
+**Official sources:**
+- Solo.io, “Celebrating the Winners of the 2026 Hackathon for MCP & AI Agents” (May 6, 2026): https://www.solo.io/blog/celebrating-the-winners-of-the-2026-hackathon-for-mcp-ai-agents
+- Microsoft, “Agents League: Celebrating the Builders Who Made Agents Battle for Glory” (July 17, 2026): https://techcommunity.microsoft.com/blog/educatordeveloperblog/%F0%9F%8F%86-agents-league-celebrating-the-builders-who-made-agents-battle-for-glory/4538007
+- Zurich Insurance, “Agentic AI Hyper Challenge Winners revealed”: https://www.zurich.com/campaigns/zic/agenticai-hyperchallenge
