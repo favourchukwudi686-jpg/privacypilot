@@ -12,6 +12,7 @@
 <section class="card"><h2>3 · Review and decide consent</h2><p class="muted">Approval is bound to this exact destination, purpose and inspected field set. No external data transfer is performed by this demo.</p><label>Consent duration</label><select id="expiry"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="1440">24 hours</option></select><button class="btn" id="approve" disabled>Approve recommended fields</button><button class="btn danger" id="reject" disabled>Reject request</button><div id="decision" class="status">Waiting for a valid inspection.</div></section>
 <section class="card"><h2>4 · Manage access & audit history</h2><button class="btn secondary" id="refresh">Refresh audit history</button><div id="history" class="status">Create a passport to view its audit history.</div></section>
 <section class="card"><h2>Agent execution trace</h2><p class="muted">These browser-local specialist functions coordinate the real API workflow. No model key or passport credential is sent to another origin.</p><div id="trace" class="status">Ready. Specialist agents run when you take an action.</div></section>
+<section class="card" id="agent-chat"><h2>5 · Talk to PrivacyPilot agents</h2><p class="muted">The network runs in this browser using the model and key you choose in AI model settings. Your key is sent only to your selected model provider.</p><div id="app"><div data-ns-slot="header"></div><div data-ns-slot="agents"></div><details><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details><div data-ns-slot="chat"></div></div><div id="agent-status" class="status">Loading browser agent runtime…</div></section>
 <footer>PrivacyPilot is an evolving hackathon build. This release performs real passport, inspection, consent, revocation and audit API calls. It does not yet transmit personal data to third parties or claim full Open Agentic Web conformance.</footer>
 </main><script>
 const $=id=>document.getElementById(id);
@@ -37,4 +38,4 @@ $("reject").onclick=async()=>{try{await decide("reject")}catch(e){showError($("d
 $("refresh").onclick=async()=>{try{await history()}catch(e){showError($("history"),e)}};
 $("history").onclick=async e=>{const b=e.target.closest("[data-revoke]");if(b&&b.dataset.revoke){try{await revoke(b.dataset.revoke)}catch(err){showError($("history"),err)}}};
 showPassport();if(passportReady())history().catch(e=>showError($("history"),e));
-</script></body></html>
+</script><script type="module" src="/web/site.js"></script></body></html>
