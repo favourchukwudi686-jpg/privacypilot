@@ -1,7 +1,7 @@
 name: tests
 on:
   push:
-    branches: [main]
+    branches: [main, feature/open-agentic-web]
   pull_request:
     branches: [main]
 jobs:
