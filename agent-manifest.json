@@ -5,16 +5,16 @@
       "name": "privacy_pilot",
       "front_man": "privacy_pilot_assistant",
       "hocon": "./privacy_pilot.network.json",
-      "description": "Inspect privacy requests, assess risk, request scoped consent and audit decisions.",
+      "description": "Inspect privacy requests, assess risk, request scoped consent and review the audit trail.",
       "tags": [
+        "agentified-website",
         "privacy",
-        "consent",
-        "agent-trust"
+        "consent"
       ],
       "sample_queries": [
         "Inspect a request for my email and phone number",
-        "Explain which requested fields are sensitive",
-        "What is the status of my consent?"
+        "Which requested fields should I avoid sharing?",
+        "Explain how scoped consent and revocation work"
       ]
     }
   ],
@@ -27,14 +27,42 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "External peers are disabled until explicit cross-origin consent and the interoperability runtime are implemented and tested."
+    "note": "External peers are disabled until PrivacyPilot implements and verifies cross-origin consent and peer execution."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "privacy_pilot",
+    "front_man": "privacy_pilot_assistant",
+    "available": false,
+    "reason": "No public MCP facade is exposed by this deployment."
   },
   "theme": {
     "primary": "#7cafff"
   },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "privacy_pilot",
+        "front_man": "privacy_pilot_assistant",
+        "aliases": [
+          "privacy_pilot",
+          "privacy_pilot_assistant"
+        ],
+        "url": "privacy_pilot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
   "deployment": {
-    "mode": "dynamic",
+    "mode": "static",
+    "self_contained_runtime": true,
     "browser_mock": false,
-    "direct_byok": true
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
   }
 }
