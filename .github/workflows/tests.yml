@@ -17,6 +17,8 @@ jobs:
           node-version: "22"
       - run: python -m pip install -r requirements.txt
       - run: pytest -q
+      - name: Run official Stage 1 public-file conformance check
+        run: node conformance/check_site.mjs https://privacypilot-web-production.up.railway.app/ --files-only --json
       - name: Validate public JSON and JavaScript modules
         run: |
           node -e "for (const f of ['agent-manifest.json','privacy_pilot.network.json','links.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))"
