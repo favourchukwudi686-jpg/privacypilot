@@ -36,7 +36,7 @@ def test_inspection_recommends_minimum_and_never_transmits(tmp_path, monkeypatch
 
 def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
-    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()
+    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {"denied_fields": ["home_address"]}}).json()
     pid = created["id"]
     client.headers.update({"X-Passport-Token": created["passport_token"]})
     inspection = client.post("/api/inspect", json={
@@ -84,7 +84,9 @@ def test_manifest_is_public_and_declares_consent_boundary(tmp_path, monkeypatch)
 
 def test_consent_cannot_reuse_another_inspection(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
-    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()
+    pid = created["id"]
+    client.headers.update({"X-Passport-Token": created["passport_token"]})
     first = client.post("/api/inspect", json={
         "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
         "requested_fields": ["email"],
