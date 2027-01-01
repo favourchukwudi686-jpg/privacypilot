@@ -34,7 +34,7 @@
     "network": "privacy_pilot",
     "front_man": "privacy_pilot_assistant",
     "available": false,
-    "reason": "No public MCP facade is exposed by this deployment."
+    "reason": "The current release exposes browser-based agent execution and the privacy REST API; an MCP facade is not yet implemented."
   },
   "theme": {
     "primary": "#7cafff"
@@ -64,5 +64,6 @@
     "direct_byok": true,
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
-  }
+  },
+  "name": "privacy_pilot"
 }
