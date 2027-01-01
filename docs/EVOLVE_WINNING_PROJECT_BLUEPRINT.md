@@ -879,3 +879,31 @@ Zurich's official winners page names these winners by focus area without assigni
 **Evolve priority:** reuse this six-stage state machine for high-impact actions across all agents. Keep identity and approval checks in the deterministic execution service; agents can propose a transaction, but only the policy-enforcing executor can commit it.
 
 **Official source:** Applied AI Mongolia, “Agentic Commerce Hackathon, Ulaanbaatar” (results, October 2026): https://www.aai.mn/hackathon/
+
+
+## Swarm Alignment Hackathon 2026 — additional verified winners
+
+**Competition:** AI Alignment Foundation Swarm Alignment Hackathon, November 6–8, 2026. The organizers report separate Los Angeles hub and global sprint judging. This section adds only projects not already recorded in the blueprint; placements are preserved exactly as announced.
+
+### Los Angeles hub
+
+- **What Happens When Swarms Create a Language? — 1st place.** Explores emergent communication between agent swarms, including a deliberately hard-to-decode language and a separate decoder swarm. The experiment highlights how task context can change interpretation and decoding performance.
+- **The Long Campaign — 2nd place.** A multi-generation agent benchmark in which agents pass evolving codes of values to successors. Its experiments examine how shutdown pressure and value drift can alter honesty, cooperation, and self-preservation.
+- **green-banana — 5th place.** A counterfactual simulator for asynchronous swarms: replay a run, inject a lie or drop a message, and measure how the disruption propagates.
+
+### Global sprint
+
+- **Revoked but Not Forgotten: Residual Influence of Revoked Agents in LLM Agent Teams — 2nd place.** Studies whether an agent that has been revoked can continue influencing a team through residual state, messages, or downstream effects.
+
+### Evolve lessons
+
+1. **Treat revocation as a distributed event, not a database flag.** Revoke credentials and delegation tokens, invalidate cached grants, remove the agent from active routing, and account for already-issued messages and queued tasks.
+2. **Track influence after revocation.** Record which agents consumed a revoked agent's outputs; mark affected conclusions and derived memory as tainted until independently revalidated.
+3. **Test emergent communication.** Do not assume agent-to-agent messages remain interpretable, aligned, or safe as teams adapt. Version message schemas and validate them at every boundary.
+4. **Run counterfactual swarm tests.** Replay workflows with delayed, missing, duplicated, misleading, or adversarial messages; measure propagation and ensure policy constraints remain effective.
+5. **Test value drift across delegation chains.** Successor agents must inherit explicit policy constraints and provenance, not silently inherit unreviewed instructions or preferences from prior agents.
+6. **Preserve auditability under asynchronous execution.** Give each message, delegation, tool call, and derived artifact a correlation ID, issuer, recipient, timestamp, expiry, and integrity hash.
+
+**Evolve priority:** build a revocation-propagation test suite and a message-level provenance envelope before increasing swarm size. The global second-place project is particularly relevant: a revoked agent must lose both direct authority and the ability to exert untracked downstream influence.
+
+**Official source:** AI Alignment Foundation, “Swarm Alignment Hackathon results” (November 6–8, 2026): https://aialignmentfoundation.org/hackathons/swarm-alignment-2026
