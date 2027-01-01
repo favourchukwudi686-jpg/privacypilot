@@ -27,7 +27,7 @@
   "peer_policy": {
     "mode": "open",
     "deny_origins": [],
-    "note": "A peer URL may be contacted only after the visitor explicitly approves the runtime consent prompt. Passport credentials, private context and site actions are never shared with peers by default."
+    "note": "Entering a peer URL triggers a metadata-only fetch of its public agent manifest to validate the network. No passport data or personal context is sent during validation. A separate explicit visitor approval is required before the runtime sends a task to the peer agent. Passport credentials, API keys, audit events and private context are never shared by default."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
