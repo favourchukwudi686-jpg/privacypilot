@@ -163,3 +163,69 @@ These projects extend the original research set. They are added as design refere
 - kassi Grand Prize Devpost profile: https://devpost.com/software/kassi-synthetic-load-generation
 - Splunk official winners announcement (kassi, ARGUS, and track winners): https://splunk.devpost.com/updates/42955-and-the-winner-is
 - Quipu and PRism official Microsoft winners announcement: https://techcommunity.microsoft.com/blog/azure-events/announcing-the-ai-dev-days-hackathon-winners/4513528
+
+
+## Further winning projects researched (January 2027 update 2)
+
+The following projects come from official organizer winner announcements or project galleries. Where a gallery labels a submission simply "Winner", this document preserves that wording rather than implying it won the overall grand prize.
+
+### Agentic systems, research, and software reliability
+
+| Project | Recognition / source | Design lesson for Evolve |
+|---|---|---|
+| RiskWise | Best Overall, Microsoft AI Agents Hackathon 2025 | Build a risk-analysis workflow that combines multiple supply-chain signals into an evidence-backed assessment. |
+| Apollo Deep Research Meta Agent | Best Agent in C#, Microsoft AI Agents Hackathon 2025 | Separate research planning, source gathering, synthesis, and validation into observable stages. |
+| ModelProof: Sentinel AI Chat | Best Agent in JavaScript/TypeScript, Microsoft AI Agents Hackathon 2025 | Treat model outputs as things to test and prove, not trust by default. |
+| Tariffed | Best Azure AI Agent Service Usage, Microsoft AI Agents Hackathon 2025 | Turn changing rules and structured business data into a traceable decision workflow. |
+| Konveyor AI Powered Knowledge Transfer Agent | Best Agent in Python, Microsoft AI Agents Hackathon 2025 | Preserve operational knowledge and make handover context searchable with provenance. |
+| TwinBrowse | First place, REAL Agent Track, AGI x OpenAI x Lovable REAL Agent Challenge | Support browser agents that can navigate real websites, with action boundaries and verifiable task completion. |
+| JobAgent | First place, Vertical Agent Track, REAL Agent Challenge | Build a vertical agent around a complete user outcome rather than a generic chat interface. |
+| ProcurePilot | Third place, Vertical Agent Track, REAL Agent Challenge | Use multi-step procurement workflows with evidence, approvals, and traceable decisions. |
+| Cassandra | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Monitor other AI systems, detect unreliable answers, diagnose causes, and measure whether fixes improve quality. |
+| ComplianceOS | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Audit software against an explicit rule set, propose changes, and inspect execution traces. |
+| mnemosyne | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Use accumulated failure history to predict outages and gate risky code changes. |
+| AutoSRE | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Diagnose incidents and prepare a fix, but require approval before production changes. |
+| Heimdall | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Correlate real telemetry, diagnose incidents, and prepare a reviewable pull request. |
+| Sentinel Flood-Watch Agent | Winner-listed in the Google Cloud Rapid Agent Hackathon gallery | Apply proactive monitoring and location-aware alerts to real environmental risks. |
+
+### Real-time, multimodal, and browser interaction
+
+| Project | Recognition / source | Design lesson for Evolve |
+|---|---|---|
+| ORION – Operating Room Intelligent Orchestration Node | Grand Prize, Gemini Live Agent Challenge | Coordinate a high-stakes workflow with clear role boundaries, live context, and strong verification. Borrow workflow discipline, not medical decision-making. |
+| drone-copilot | Best of Live Agents, Gemini Live Agent Challenge | Design low-latency, event-driven agent interactions with clear feedback. |
+| Moonwalk | Best of UI Navigators, Gemini Live Agent Challenge | Make browser navigation precise, observable, and recoverable when page state changes. |
+| Wand | Best Multimodal Integration & User Experience, Gemini Live Agent Challenge | Combine visual context, browsing, and user-directed actions while keeping the user in control. |
+| Rayan Memory | Best Innovation & Thought Leadership, Gemini Live Agent Challenge | Treat memory as a distinct capability with explicit relevance and recall behavior. |
+| JohnKeats.AI | Best Technical Execution & Agent Architecture, Gemini Live Agent Challenge | Use a robust backend architecture and explicit agent boundaries rather than one opaque agent loop. |
+
+### Additional winning ideas worth borrowing selectively
+
+| Project | Recognition / source | Design lesson for Evolve |
+|---|---|---|
+| RoboChef | Best Overall, OpenAI Open Model Hackathon | Translate natural-language goals into sequential, observable actions with live progress and hardware/tool feedback. |
+| A Printer… for Smell | Best in Robotics, OpenAI Open Model Hackathon | Keep a complete structured action plan executable offline where privacy or connectivity requires it. |
+| Bota | Wildcard, OpenAI Open Model Hackathon | Let an autonomous agent react to changing state, while exposing actions and rationale for observers. |
+| VendorGuard | First place, Operative Track, Microsoft Agent Academy Hackathon | Apply configurable compliance rules through an orchestrator and specialist agents; store reports and make them queryable. |
+| Engagement Hub | Second place, Operative Track, Microsoft Agent Academy Hackathon | Turn incoming documents into structured risk assessments with confidence, review status, and correlation IDs. |
+
+### New implementation decisions for Evolve
+
+1. **Browser-agent runtime:** create a first-class browser adapter with a typed action schema, page-state observations, timeouts, screenshots/evidence references where appropriate, and explicit allow-listed domains/actions. Every browser action must be visible in the task trace.
+2. **Agent quality monitor:** add an evaluator that samples agent outputs, checks schema compliance and evidence support, tracks regressions, and opens a review item when quality falls.
+3. **Operational reliability agent:** ingest authorized health/telemetry events, correlate them with recent changes, and prepare incident summaries or pull requests. Production changes remain approval-gated.
+4. **Configurable compliance rules:** store versioned rulebooks separately from code; record which rule version was applied and why each rule passed, failed, or needs human review.
+5. **Real-time event handling:** support bounded event queues, deduplication, correlation IDs, freshness timestamps, and backpressure. Do not let live signals trigger unbounded agent loops.
+6. **Vertical workflow packs:** deliver a few complete, tested workflows (for example privacy review, vendor-risk review, and website-agent interoperability) rather than a broad collection of shallow agents.
+7. **Offline/private execution mode:** where feasible, support local policy checks and queued tasks without sending private inputs to an external model. Clearly disclose which components still require network access.
+
+**Revised build order:** (1) deterministic permissions and audit state machine; (2) public agent manifest and browser runtime; (3) evidence and quality verification; (4) bounded orchestrator and browser adapter; (5) one complete vertical workflow; (6) authorized monitoring and integrations. Add agents only when they own a distinct, testable responsibility.
+
+### Sources for this update
+
+- Microsoft AI Agents Hackathon 2025 official winners: https://microsoft.github.io/AI_Agents_Hackathon/
+- Gemini Live Agent Challenge official winners: https://geminiliveagentchallenge.devpost.com/updates/41944-announcing-the-challenge-winners
+- AGI x OpenAI x Lovable REAL Agent Challenge official winners: https://agi-real.devpost.com/updates/40178-and-the-winner-is
+- Google Cloud Rapid Agent Hackathon project gallery: https://rapid-agent.devpost.com/project-gallery
+- OpenAI Open Model Hackathon official winners: https://openai2025.devpost.com/updates/37529-and-the-winners-are
+- Microsoft Agent Academy Hackathon winner announcement: https://devblogs.microsoft.com/powerplatform/agent-academy-hackathon-winners/
