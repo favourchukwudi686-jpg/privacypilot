@@ -65,5 +65,13 @@
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
   },
-  "name": "privacy_pilot"
+  "name": "privacy_pilot",
+  "actions": {
+    "version": 1,
+    "module": "./web/site-actions.js",
+    "agentTools": [
+      "get_privacy_summary",
+      "inspect_privacy_request"
+    ]
+  }
 }
