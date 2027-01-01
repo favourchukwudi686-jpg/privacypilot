@@ -651,3 +651,31 @@ Official Microsoft Agent Academy results and the Microsoft Power Platform Develo
 
 ### Implementation priority
 Apply these lessons to Evolve's existing privacy-passport and consent architecture: first make scoped grants enforceable at the actual tool-execution boundary, then add a read-only compliance reviewer and a verified browser workflow. Do not claim these capabilities exist until code, automated tests, and a live deployment demonstrate them.
+
+
+## New verified winners — C:\\>DIR Global Agentic Regulator Hackathon 2026
+
+The official November 2026 report records six overall places selected from six regulatory problem spaces, following a final round involving 36 finalist teams. Preserve these distinctions: the first-place overall winner and places two through six are not all first-place track winners.
+
+### Overall winners
+- **Team Pheonix — overall winner (1st):** digital twins and trading agents simulate a synthetic securities market to test draft regulations before they take effect.
+- **YU-SAM POWER — 2nd place:** agentic framework for assessing smart-contract attack and money-laundering risks, supporting consistent enforcement and international collaboration.
+- **Rwanda Anti Scam Team — 3rd place:** agent-assisted reporting and recovery of funds for victims of instant-payment fraud and scams.
+- **Team Axiom — 4th place:** supervisory agentic payments-oversight solution using persistent agent identifiers to identify systemic risks such as agentic herding.
+- **Agent Reliability Profile — 5th place:** standardised, testable reliability label to help answer whether an AI agent can be trusted.
+- **Probe — 6th place:** adversary and judge agents run large-scale test conversations against AI advice systems and flag regulatory breaches.
+
+### Additional recognised runner-up teams
+The report also identifies runner-up teams across individual problem spaces: **VeltoraCore** (Brazil), **AMW** (Indonesia/UK), **FCA** (UK), **National Bank of Georgia**, **Raidiam Services Limited** (UK), and **Agentic Alliance** (EU/US). The report's summary does not provide enough detail to describe each runner-up's implementation, so no unverified feature claims are added here.
+
+### Evolve lessons
+1. **Digital-twin policy simulation:** test proposed permission policies against synthetic agent transactions before enabling them in production.
+2. **Persistent agent identifiers:** bind each agent identity to issuer, key, declared capabilities, and revocation status; detect identity changes and suspicious coordination.
+3. **Agent reliability profiles:** publish machine-readable, versioned conformance results covering permissions, revocation, tool correctness, failure handling, and evidence quality.
+4. **Adversarial evaluation:** create red-team agents that attempt prompt injection, policy bypass, replay, collusion, and unauthorized delegation; a separate judge verifies observable outcomes.
+5. **Fraud-response workflows:** model incident reporting and recovery as staged, evidence-backed processes, with strict human approval for account freezes, transfers, and other high-impact actions.
+6. **Cross-border policy interoperability:** version policy rules and map equivalent concepts explicitly; never assume that consent or regulatory authority in one jurisdiction automatically transfers to another.
+7. **Operational observability:** aggregate agent actions into timelines and risk signals without exposing unnecessary personal data.
+
+### Evolve implementation gate
+Build a local synthetic-market / agent-network simulator and an agent reliability report as test tooling. Use them to validate the existing consent and discovery architecture. Keep simulation separate from real financial systems; no real trades, transfers, or account actions should be enabled by this research addition.
