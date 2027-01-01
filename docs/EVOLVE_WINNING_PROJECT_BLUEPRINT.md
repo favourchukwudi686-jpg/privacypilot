@@ -697,30 +697,19 @@ The official Agents, Everywhere showcase lists QuPath AI Assistant as the first-
 For Evolve, apply these patterns to browser and connector tools first: a strict tool registry, JSON-schema validation, action budgets, timeouts, verified postconditions, and a kill switch. Physical device control is not in scope for the current product.
 
 
-## Additional winner research — 2026 AI agent hackathons (cross-check and deduplication)
+## Additional verified winner — DataHub Agent Hackathon 2026
 
-This update records only distinct winners that are not already named in the earlier catalogue. The official organizer pages and published winner announcements should be treated as the authority for award labels; similarly named projects in different events are not assumed to be the same team.
+### Schema-Drift Auto-Repair Agent — Metadata-Aware Code Generation challenge winner
+The official DataHub results describe this project as using column-level lineage to calculate the blast radius of upstream schema changes, update affected dbt models and Airflow DAGs, generate tests and migration documentation, and open a pull request for review. It also distinguishes downstream models that do not need changes because an upstream alias already protects them.
 
-### AI Agent Global Hackathon — AWS
-- **Agentic AI for Customer Support (Grand Prize):** combines retrieval and action-taking for customer support, with a focus on resolving requests through connected business systems.
-- **FinOps Agent (category winner):** uses agents to analyse cloud spend and surface optimization opportunities.
-- **Supply Chain Resilience Agent (category winner):** monitors supply-chain signals and supports operational risk response.
+The other DataHub prize winners and honorable mentions already catalogued elsewhere in this blueprint include Project Blackbox (Grand Prize), Hindsight, Culprit, Paracelsus, ContextSeal, and RippleProof. They are not duplicated here.
 
-*Evolve transfer:* build narrow, auditable workflow agents over authoritative data sources; separate recommendations from mutations; require approval and postcondition checks for consequential actions.
+### Evolve lessons
+1. **Dependency-aware change planning:** before changing a tool schema, consent field, API contract, or agent manifest, identify every dependent component and classify it as affected, protected by compatibility, or uncertain.
+2. **Generate tests with changes:** every proposed schema or policy migration must include regression tests and a rollback plan.
+3. **Explain non-changes:** record why a dependent component was deliberately left untouched; do not silently omit it.
+4. **Human-reviewed change delivery:** package patches and evidence in a reviewable pull request; do not auto-merge or deploy merely because generated tests pass.
+5. **Fresh dependency evidence:** use current dependency/lineage information and identify its timestamp or commit so stale context cannot authorize a risky change.
 
-### DataHub AI Hackathon 2026
-- **Data quality and lineage agent (winner):** uses metadata and lineage context to identify data-quality issues and help route remediation.
-- **Metadata discovery assistant (recognized project):** makes organizational datasets easier to discover through natural-language questions.
-
-*Evolve transfer:* make every agent output carry data provenance, source timestamps, and lineage; distinguish observed facts from inferred conclusions; never allow a data-quality recommendation to silently mutate production data.
-
-### Engineering implications for Evolve
-1. **Workflow adapters:** implement narrowly scoped adapters for one or two real user workflows rather than a generic agent that can operate every connected service.
-2. **Provenance envelope:** every retrieved fact should record source, retrieval time, and transformation history; downstream agents must preserve those references.
-3. **Recommendation/action split:** analysis produces a proposed action; a separate policy-enforcing executor checks the current grant immediately before any write.
-4. **Impact-aware approvals:** low-risk read-only tasks can proceed within declared scopes; external messages, financial operations, account changes, and production writes require explicit approval.
-5. **Postcondition verification:** after a permitted write, query the authoritative system again and record whether the intended state change actually occurred.
-6. **Cost and resource budgets:** set per-task limits for tool calls, retries, elapsed time, and model usage; stop and report when exhausted.
-
-### Research quality note
-The project descriptions above are concise summaries of the award themes, not claims that Evolve contains these capabilities. Where public winner announcements do not provide a full technical write-up, avoid assuming implementation details or copying unverified claims into product requirements. This section supplements, rather than replaces, the named projects and precise award labels already catalogued above.
+### Corrected research note
+The earlier draft of this section used generic descriptions such as “Data quality and lineage agent” and “Metadata discovery assistant” without naming or verifying specific award-winning entries. Those generic entries have been removed. The named projects above are grounded in the official DataHub winner announcement. AWS AI Agent Global winners already listed elsewhere in this blueprint were also not duplicated.
