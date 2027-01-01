@@ -743,3 +743,41 @@ A multi-agent assistant for Microsoft 365 Copilot Chat and Teams. A workflow age
 6. Expose approval and execution state clearly, and retain a tamper-evident audit trail.
 
 *Recognition note: these are category winners in Microsoft's Agents League announcement, not overall grand-prize claims. The cited engineering figures are as reported by the organizer.*
+
+
+## New verified winners — Sui Overflow 2026
+
+The official Sui announcement names 16 track winners and 10 university award recipients. The additions below focus on the Agentic Web and Walrus tracks because their work on agent permissions, identity, memory, execution safety, and auditability transfers directly to Evolve. These are track placements and university recognitions, not overall hackathon grand-prize claims.
+
+### Agentic Web track
+- **Sup Wallet — 1st place:** self-custodial agent wallet that lets agents research, trade, pay, and settle within user-defined limits without giving the agent the user's private key.
+- **Sprout — 2nd place:** intent execution engine that composes a requested outcome into an atomic transaction for the user to review and sign.
+- **Rill — 3rd place:** makes applications and protocols discoverable and callable through machine-readable interfaces for agents.
+- **Aether — 4th place:** machine-execution layer for physical AI, with capability discovery, dispatch, and verifiable execution proofs.
+
+### Walrus track
+- **Kraterion — 1st place:** S3-compatible object storage and knowledge bases with tamper-evident agent runs and revocable access permissions.
+- **Deploy by Suize — 2nd place:** deploys websites to decentralized storage and checks served content against an anchored hash.
+- **Carry — 3rd place:** proof-carrying agent memory; checks namespace access before memory is exposed to the model and makes memory-based answers auditable.
+- **Praxis — 4th place:** security middleware that simulates agent spending, risk-scores and gates it, and records both allowed and blocked decisions with receipts.
+
+### University award recipients (unranked within the university awards)
+- **AgentOS:** agent identity and passport layer with verifiable skills, scoped delegation, and manifests.
+- **ContextMeM:** durable agent memory with recall, designed to avoid repeatedly fetching and cleaning the same web content.
+- **TALOS:** autonomous stablecoin-yield management using two agents constrained by an on-chain guardrail.
+
+### Evolve lessons
+1. **Never expose signing secrets to agents:** keep credentials and signing keys in a separate executor or user-controlled wallet; agents submit intent, not raw secrets.
+2. **Intent preview and atomic execution:** translate a requested outcome into a typed action plan, show the exact effects, then require approval before committing consequential operations.
+3. **Machine-readable capability discovery:** publish precise tool schemas, permission scopes, limits, and failure modes so other agents can discover safe operations.
+4. **Proof-carrying memory:** check authorization before retrieving memory; attach provenance and access-scope evidence to facts used in decisions.
+5. **Revocable storage permissions:** make data access revocation effective at the storage/tool boundary, not merely a UI preference.
+6. **Dry-run before action:** simulate external writes, assess impact, and block execution when policy or evidence checks fail.
+7. **Receipts for denied actions too:** record policy blocks and failed attempts as well as successful actions, without logging unnecessary sensitive payloads.
+8. **Integrity verification:** hash or otherwise verify deployed artifacts and execution outputs where tamper detection is material.
+9. **Separate identity from authority:** a verified agent identity does not itself grant permission to act; every delegated action still needs a current, scoped grant.
+
+### Evolve implementation order
+Start with a non-financial implementation: typed capability manifests, a separate permission-enforcing executor, intent previews, read-before-write checks, revocation tests, and tamper-evident execution receipts. Keep wallet, trading, payments, and physical-device control out of scope unless a separately reviewed product requirement and safety design justify them.
+
+*Source: Sui's official Sui Overflow 2026 winners announcement, published 27 August 2026.*
