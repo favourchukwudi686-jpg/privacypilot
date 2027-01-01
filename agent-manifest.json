@@ -1,0 +1,77 @@
+{
+  "brand": "PrivacyPilot — Agent Trust & Consent",
+  "networks": [
+    {
+      "name": "privacy_pilot",
+      "front_man": "privacy_pilot_assistant",
+      "hocon": "./privacy_pilot.network.json",
+      "description": "Inspect privacy requests, assess risk, request scoped consent and review the audit trail.",
+      "tags": [
+        "agentified-website",
+        "privacy",
+        "consent"
+      ],
+      "sample_queries": [
+        "Inspect a request for my email and phone number",
+        "Which requested fields should I avoid sharing?",
+        "Explain how scoped consent and revocation work"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Entering a peer URL triggers a metadata-only fetch of its public agent manifest to validate the network. No passport data or personal context is sent during validation. A separate explicit visitor approval is required before the runtime sends a task to the peer agent. Passport credentials, API keys, audit events and private context are never shared by default."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "privacy_pilot",
+    "front_man": "privacy_pilot_assistant",
+    "available": false,
+    "reason": "The current release exposes browser-based agent execution and the privacy REST API; an MCP facade is not yet implemented."
+  },
+  "theme": {
+    "primary": "#7cafff"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "privacy_pilot",
+        "front_man": "privacy_pilot_assistant",
+        "aliases": [
+          "privacy_pilot",
+          "privacy_pilot_assistant"
+        ],
+        "url": "privacy_pilot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "name": "privacy_pilot",
+  "actions": {
+    "version": 1,
+    "module": "./web/site-actions.js",
+    "agentTools": [
+      "get_privacy_summary",
+      "inspect_privacy_request"
+    ]
+  }
+}

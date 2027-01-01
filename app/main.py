@@ -11,7 +11,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 APP_NAME = "PrivacyPilot"
@@ -23,6 +25,48 @@ app = FastAPI(
     description="Privacy preference, data-minimisation, and explicit-consent API.",
     version="0.1.0",
 )
+
+PUBLIC_ROOT = Path(__file__).resolve().parent.parent
+
+app.mount("/runtime", StaticFiles(directory=PUBLIC_ROOT / "runtime"), name="runtime")
+app.mount("/web", StaticFiles(directory=PUBLIC_ROOT / "web"), name="web")
+
+@app.middleware("http")
+async def public_agent_artifact_cors(request: Request, call_next):
+    public_paths = {"/agent-manifest.json", "/privacy_pilot.network.json", "/links.json"}
+    if request.url.path in public_paths and request.method == "OPTIONS":
+        return JSONResponse({}, headers={
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type",
+            "Access-Control-Max-Age": "86400",
+        })
+    response = await call_next(request)
+    if request.url.path in public_paths:
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Cache-Control"] = "public, max-age=300"
+    return response
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    return FileResponse(PUBLIC_ROOT / "web" / "index.html")
+
+
+@app.get("/agent-manifest.json", include_in_schema=False)
+def public_agent_manifest() -> FileResponse:
+    return FileResponse(PUBLIC_ROOT / "agent-manifest.json", media_type="application/json")
+
+
+@app.get("/privacy_pilot.network.json", include_in_schema=False)
+def public_agent_network() -> FileResponse:
+    return FileResponse(PUBLIC_ROOT / "privacy_pilot.network.json", media_type="application/json")
+
+
+@app.get("/links.json", include_in_schema=False)
+def public_agent_links() -> FileResponse:
+    return FileResponse(PUBLIC_ROOT / "links.json", media_type="application/json")
+
 
 
 def now() -> datetime:
