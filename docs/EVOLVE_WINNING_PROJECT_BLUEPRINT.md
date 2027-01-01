@@ -128,3 +128,38 @@ Acceptance: a briefing includes source links and a clear freshness timestamp; in
 - Province winner profile: https://devpost.com/software/province
 - AegisAgent winner profile: https://devpost.com/software/aegisagent-an-insurance-claim-app-fully-developed-by-kiro
 - Call Prep Agent winner story: https://info.devpost.com/customer-stories/salesforce-hackathons-on-devpost
+
+
+## Additional winning projects researched (January 2027 update)
+
+These projects extend the original research set. They are added as design references, not as claims that Evolve already implements their features.
+
+| Winning project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Project Blackbox | Grand Prize, Build with DataHub: The Agent Hackathon | Investigate real dependency/lineage context, compare competing hypotheses, require machine-checkable evidence before naming a root cause, then wait for human authorization before a consequential repair. |
+| Hindsight | Challenge winner, Build with DataHub: The Agent Hackathon | Reuse prior incident/postmortem knowledge to reduce repeat work, while keeping provenance and freshness visible. |
+| kassi | Grand Prize, Splunk Agentic Ops Hackathon | Make execution a constrained, audited state machine; correlate test/load signals with telemetry; allow only valid transitions; verify a proposed remediation before presenting it. |
+| ARGUS | Security Track Winner, Splunk Agentic Ops Hackathon | Add adversarial security testing and detection-rule validation; require proof that a proposed rule catches the test case without unacceptable false positives. |
+| Quipu | Grand Prize, Microsoft AI Dev Days Hackathon | Coordinate specialist agents over live signals, detect emerging risks, and send actionable alerts to the responsible human or organization. |
+| PRism | Grand Prize, Microsoft AI Dev Days Hackathon (Agentic DevOps track) | Evaluate changes in context, produce a transparent risk brief and deployment-confidence score, and explain what could break before a release. |
+| Paracelsus | Wildcard winner, Build with DataHub: The Agent Hackathon | Prioritize findings by downstream impact and who is affected, not just technical severity. |
+
+### Evolve implementation decisions from this research
+
+1. **Evidence-gated action pipeline:** every consequential task follows PLAN → GATHER EVIDENCE → VERIFY → REQUEST APPROVAL → EXECUTE → VERIFY RESULT → AUDIT. The model may propose; deterministic policy checks decide whether the next transition is allowed.
+2. **Impact-aware prioritization:** rank findings by likelihood, severity, affected users/assets, and confidence; show the evidence behind each factor.
+3. **Safe remediation:** generate a proposed change or patch, run relevant tests in an isolated environment, and require explicit approval before merging, deploying, sending, or disclosing data.
+4. **Incident memory:** store approved incident summaries, root-cause evidence, and verified remediations with timestamps, source references, access controls, and expiry/freshness rules.
+5. **Continuous adversarial verification:** test permissions, prompt-injection resistance, data exfiltration paths, tool misuse, and false-positive/false-negative behavior; preserve failing cases as regression tests.
+6. **Operational alerts:** support user-configured thresholds and authorized notification destinations; alerts must include the trigger, supporting evidence, uncertainty, and a safe next action.
+7. **Release confidence:** provide a transparent risk report based on tests and observed evidence. Do not present a model-generated score as a guarantee or deploy automatically based only on that score.
+
+**Priority adjustment:** build the deterministic policy/state-machine and evidence-verification core before expanding the number of agents. This directly strengthens Evolve's privacy-first differentiator and makes autonomous behavior auditable.
+
+### New source references
+
+- Project Blackbox Devpost winner profile: https://devpost.com/software/project-blackbox
+- DataHub official winner roundup (Blackbox, Hindsight, and other winners): https://datahub.com/blog/meet-the-winners-of-build-with-datahub-the-agent-hackathon/
+- kassi Grand Prize Devpost profile: https://devpost.com/software/kassi-synthetic-load-generation
+- Splunk official winners announcement (kassi, ARGUS, and track winners): https://splunk.devpost.com/updates/42955-and-the-winner-is
+- Quipu and PRism official Microsoft winners announcement: https://techcommunity.microsoft.com/blog/azure-events/announcing-the-ai-dev-days-hackathon-winners/4513528
