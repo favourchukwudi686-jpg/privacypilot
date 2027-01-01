@@ -534,3 +534,37 @@ The following projects were highlighted by NVIDIA Developer as winning teams or 
 - Team VELA's account of its Do track win and consent-controlled workflow: https://www.linkedin.com/posts/abishek-b-m_nvidia-nvidiasparkhack-aiagents-activity-7496233618206334976-1U14
 - Team Kerebros' account of its GPS-free spatial intelligence system: https://www.linkedin.com/posts/khalid-m-m_nvidia-acer-dgxspark-activity-7495184190158610432-aQDD
 - NVIDIA Champion's Choice Award recipient account for STRUCT: https://www.linkedin.com/in/ayesha-a-asif
+
+
+## Agentware 2026: additional ranked and partner-award projects (January 2027 update 8)
+
+The Agentware 2026 results page publishes a ranked field of 525 teams, category leaders, partner awards, and special awards. This section adds projects not already covered above. “Top 4” and “ranked” refer to the published overall ranking; partner/category recognition is stated separately.
+
+### Additional high-ranking and category-winning projects
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Nightclerk | 3rd overall, Agentware 2026; Open Track leader | Run unattended workflows with a strict action budget, visible state transitions, and a reliable stop path. |
+| Warden | 4th overall, Agentware 2026 | Apply developer-workflow automation with explicit reliability checks, test evidence, and reviewable outcomes. |
+| Durella | Research & Study partner award, Agentware 2026 | Monitor authorized deal documents, email, and web sources for deadlines; extract obligations with citations and deliver reminders without silently making commitments. |
+| errand | Browser Agent partner award, Agentware 2026 | Automate household administration on websites without APIs, but stop at policy-defined human checkpoints and verify the resulting page state. |
+| Guardian | Graphify challenge winner, Agentware 2026 | Detect failing CI, propose a repair, rerun tests, and verify that the repair did not introduce regressions before reporting success. |
+| DBlogr | Treg Best Use, 1st place, Agentware 2026 | Turn structured records into useful publishing workflows while keeping source attribution and human editorial approval. |
+| BoardReceipt | Treg Best Use, 2nd place, Agentware 2026 | Preserve verifiable receipts and transaction evidence for actions taken by autonomous workflows. |
+| Nightwatch | Treg Best Use, 3rd place, Agentware 2026 | Monitor workflows continuously and surface actionable changes with an auditable event trail. |
+
+### Additional Evolve implementation decisions
+
+1. **Action budgets:** every autonomous run gets explicit limits for tool calls, time, spend, external messages, and write operations. Stop safely when a budget is exhausted.
+2. **Deadline extraction with provenance:** store the source document/message, extracted date, timezone, confidence, and reviewer status; notify users before deadlines without making commitments.
+3. **Browser checkpoint policy:** define which page actions can proceed automatically and which require approval. Verify postconditions from the live page, not from the agent's narration.
+4. **CI repair verification:** require reproduction, patch diff, isolated test results, regression suite, and a human-reviewable pull request. A green test alone does not authorize merging.
+5. **Evidence receipts:** issue a signed or tamper-evident receipt for consequential agent actions, including actor, approved scope, destination, timestamp, result, and supporting evidence.
+6. **Editorial and communication gates:** generated posts, emails, and external updates remain drafts until a user reviews and approves the exact content and destination.
+7. **Continuous monitoring:** monitor only explicitly authorized resources, deduplicate alerts, and link each alert to the underlying event and recommended next step.
+
+**Evolve priority:** combine action budgets, browser checkpoints, and tamper-evident action receipts with the existing consent and audit model. These provide a practical control layer for useful autonomy without giving agents unrestricted authority.
+
+### Source
+
+- Agentware 2026 official winners, awards, and full ranking: https://www.agentwarehack.com/winners/
