@@ -11,6 +11,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+import httpx
+
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
@@ -64,6 +66,14 @@ def init_db() -> None:
             passport_id TEXT,
             event_type TEXT NOT NULL,
             details_json TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS agent_runs (
+            id TEXT PRIMARY KEY,
+            passport_id TEXT NOT NULL REFERENCES passports(id),
+            model TEXT NOT NULL,
+            input_sha256 TEXT NOT NULL,
+            output_text TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
         """)
@@ -130,6 +140,11 @@ class ConsentDecision(BaseModel):
     approved_fields: list[str] = Field(default_factory=list)
     decision: str = Field(pattern="^(approve|reject)$")
     expires_in_minutes: int = Field(default=30, ge=1, le=1440)
+
+
+class AgentRunRequest(BaseModel):
+    passport_id: str
+    task: str = Field(min_length=1, max_length=8000)
 
 
 @app.get("/health")
@@ -294,15 +309,97 @@ def consent_history(passport_id: str, x_api_key: str | None = Header(default=Non
     ]}
 
 
+@app.post("/api/agent/run", status_code=201)
+def run_agent(
+    payload: AgentRunRequest,
+    x_api_key: str | None = Header(default=None),
+    x_passport_token: str | None = Header(default=None),
+) -> dict[str, Any]:
+    """Run a real OpenAI Responses API request and persist its result.
+
+    This endpoint has no external-action tools: it can reason and draft text,
+    but cannot send data to third parties or execute consequential actions.
+    """
+    require_api_key(x_api_key)
+    openai_key = os.getenv("OPENAI_API_KEY", "")
+    if not openai_key:
+        raise HTTPException(status_code=503, detail="AI provider is not configured")
+    model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+    with connect() as db:
+        require_passport_token(db, payload.passport_id, x_passport_token)
+
+    input_hash = hashlib.sha256(payload.task.encode("utf-8")).hexdigest()
+    try:
+        response = httpx.post(
+            "https://api.openai.com/v1/responses",
+            headers={
+                "Authorization": f"Bearer {openai_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": model,
+                "instructions": (
+                    "You are Evolve, a privacy-first AI assistant. Be accurate, "
+                    "state uncertainty, do not claim to have performed external "
+                    "actions, and never request secrets or credentials."
+                ),
+                "input": payload.task,
+                "store": False,
+            },
+            timeout=60.0,
+        )
+        response.raise_for_status()
+        body = response.json()
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="AI provider request timed out")
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code == 429:
+            raise HTTPException(status_code=503, detail="AI provider rate limit reached")
+        raise HTTPException(status_code=502, detail="AI provider request failed")
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(status_code=502, detail="AI provider is temporarily unavailable")
+
+    output_text = body.get("output_text")
+    if not isinstance(output_text, str) or not output_text.strip():
+        pieces: list[str] = []
+        for item in body.get("output", []):
+            if isinstance(item, dict):
+                for content in item.get("content", []):
+                    if isinstance(content, dict) and content.get("type") == "output_text":
+                        pieces.append(str(content.get("text", "")))
+        output_text = "\\n".join(pieces).strip()
+    if not output_text:
+        raise HTTPException(status_code=502, detail="AI provider returned no usable text")
+
+    run_id = str(uuid.uuid4())
+    timestamp = now().isoformat()
+    with connect() as db:
+        db.execute(
+            "INSERT INTO agent_runs(id,passport_id,model,input_sha256,output_text,created_at) VALUES(?,?,?,?,?,?)",
+            (run_id, payload.passport_id, model, input_hash, output_text, timestamp),
+        )
+        audit(db, payload.passport_id, "agent.run.completed", {
+            "run_id": run_id, "model": model, "input_sha256": input_hash,
+        })
+    return {
+        "id": run_id,
+        "status": "completed",
+        "model": model,
+        "output": output_text,
+        "created_at": timestamp,
+        "external_actions_performed": False,
+    }
+
+
 @app.get("/.well-known/agent.json")
 def agent_manifest() -> dict[str, Any]:
     return {
         "name": "PrivacyPilot",
         "description": "A privacy-preserving agent service for inspecting data requests and enforcing explicit user consent.",
         "url": os.getenv("PUBLIC_BASE_URL", ""),
-        "version": "0.1.0",
-        "capabilities": ["privacy.request.inspect", "privacy.consent.record", "privacy.consent.revoke"],
-        "endpoints": {"health": "/health", "inspect": "/api/inspect", "consents": "/api/consents"},
+        "version": "0.2.0",
+        "capabilities": ["privacy.request.inspect", "privacy.consent.record", "privacy.consent.revoke", "evolve.agent.run"],
+        "endpoints": {"health": "/health", "inspect": "/api/inspect", "consents": "/api/consents", "agent_run": "/api/agent/run"},
         "policy": {"requires_user_approval_before_data_transfer": True, "automatic_data_transfer": False},
     }
 
