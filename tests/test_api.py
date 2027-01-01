@@ -1,0 +1,73 @@
+import importlib
+import os
+
+from fastapi.testclient import TestClient
+
+
+def make_client(tmp_path, monkeypatch):
+    import app.main as main
+    monkeypatch.setattr(main, "DB_PATH", tmp_path / "test.sqlite3")
+    monkeypatch.setattr(main, "API_KEY", "")
+    main.init_db()
+    return TestClient(main.app)
+
+
+def test_inspection_recommends_minimum_and_never_transmits(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    passport = client.post("/api/passports", json={
+        "owner_id": "test-user",
+        "preferences": {"denied_fields": ["home_address", "phone_number"]},
+    })
+    assert passport.status_code == 201
+    pid = passport.json()["id"]
+
+    result = client.post("/api/inspect", json={
+        "passport_id": pid,
+        "destination": "EventConnect",
+        "purpose": "event registration",
+        "requested_fields": ["full_name", "email", "phone_number", "home_address"],
+    })
+    assert result.status_code == 200
+    assert result.json()["recommended_fields"] == ["full_name", "email"]
+    assert result.json()["transmitted"] is False
+    assert result.json()["requires_user_approval"] is True
+
+
+def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    client.post("/api/inspect", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "requested_fields": ["email", "home_address"],
+    })
+    too_much = client.post("/api/consents", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "approved_fields": ["email", "home_address"], "decision": "approve",
+    })
+    assert too_much.status_code == 400
+
+    approved = client.post("/api/consents", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "approved_fields": ["email"], "decision": "approve",
+    })
+    assert approved.status_code == 201
+    assert approved.json()["status"] == "approved"
+
+
+def test_rejection_records_no_fields(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    result = client.post("/api/consents", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "approved_fields": ["email"], "decision": "reject",
+    })
+    assert result.status_code == 201
+    assert result.json()["status"] == "rejected"
+    assert result.json()["approved_fields"] == []
+
+
+def test_manifest_is_public_and_declares_consent_boundary(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    manifest = client.get("/.well-known/agent.json")
+    assert manifest.status_code == 200
+    assert manifest.json()["policy"]["automatic_data_transfer"] is False
