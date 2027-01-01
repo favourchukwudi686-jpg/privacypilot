@@ -1,0 +1,42 @@
+from fastapi.testclient import TestClient
+
+from app.main import app
+
+client = TestClient(app)
+
+
+def test_homepage_is_real_browser_application():
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "PrivacyPilot" in response.text
+    assert 'id="inspect"' in response.text
+    assert 'id="approve"' in response.text
+
+
+def test_public_agent_artifacts_are_json_and_cors_enabled():
+    manifest = client.get("/agent-manifest.json")
+    network = client.get("/privacy_pilot.network.json")
+    links = client.get("/links.json")
+
+    assert manifest.status_code == network.status_code == links.status_code == 200
+    assert manifest.headers["access-control-allow-origin"] == "*"
+    assert network.headers["access-control-allow-origin"] == "*"
+    assert links.headers["access-control-allow-origin"] == "*"
+
+    manifest_data = manifest.json()
+    assert manifest_data["networks"][0]["name"] == "privacy_pilot"
+    assert manifest_data["networks"][0]["front_man"] == "privacy_pilot_assistant"
+    assert manifest_data["networks"][0]["hocon"] == "./privacy_pilot.network.json"
+
+    network_data = network.json()
+    agent_names = {agent["name"] for agent in network_data["tools"]}
+    assert {"privacy_pilot_assistant", "risk_analyst", "consent_advisor"} <= agent_names
+
+
+def test_public_artifacts_support_cross_origin_preflight():
+    response = client.options(
+        "/agent-manifest.json",
+        headers={"Origin": "https://peer.example", "Access-Control-Request-Method": "GET"},
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "*"
