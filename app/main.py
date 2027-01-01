@@ -9,10 +9,11 @@ import hashlib
 import hmac
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import httpx
 from typing import Any
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -110,6 +111,14 @@ def init_db() -> None:
             details_json TEXT NOT NULL,
             created_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS llm_usage (
+            id TEXT PRIMARY KEY,
+            ip_hash TEXT NOT NULL,
+            model TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_llm_usage_created ON llm_usage(created_at);
+        CREATE INDEX IF NOT EXISTS idx_llm_usage_ip_created ON llm_usage(ip_hash, created_at);
         """)
         # Safe additive migration for databases created before per-passport credentials.
         columns = {row["name"] for row in db.execute("PRAGMA table_info(passports)").fetchall()}
@@ -174,6 +183,123 @@ class ConsentDecision(BaseModel):
     approved_fields: list[str] = Field(default_factory=list)
     decision: str = Field(pattern="^(approve|reject)$")
     expires_in_minutes: int = Field(default=30, ge=1, le=1440)
+
+
+def env_limit(name: str, default: int, minimum: int, maximum: int) -> int:
+    try:
+        value = int(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        value = default
+    return max(minimum, min(maximum, value))
+
+
+@app.post("/default-llm/v1/chat/completions")
+async def default_llm_chat(request: Request) -> StreamingResponse:
+    """Low-cost, same-origin publisher-funded OpenAI-compatible inference proxy.
+
+    The provider key stays on the server. Only a bounded chat-completions request
+    is forwarded; peer networks inherit this caller router and never see the key.
+    """
+    api_key = os.getenv("OPENAI_API_KEY", "")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Publisher-funded OpenAI inference is not configured")
+    if int(request.headers.get("content-length", "0") or "0") > 100_000:
+        raise HTTPException(status_code=413, detail="Inference request is too large")
+    try:
+        incoming = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="A valid JSON chat request is required")
+    messages = incoming.get("messages") if isinstance(incoming, dict) else None
+    if not isinstance(messages, list) or not messages or len(messages) > 40:
+        raise HTTPException(status_code=400, detail="The request must contain 1 to 40 messages")
+    if len(json.dumps(messages, ensure_ascii=False)) > 16_000:
+        raise HTTPException(status_code=413, detail="Conversation context exceeds the configured limit")
+    tools = incoming.get("tools", [])
+    if not isinstance(tools, list) or len(tools) > 24 or len(json.dumps(tools)) > 40_000:
+        raise HTTPException(status_code=400, detail="Tool definitions exceed the configured limit")
+
+    model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
+    max_output = env_limit("EVOLVE_MAX_COMPLETION_TOKENS", 512, 64, 512)
+    requested_output = incoming.get("max_completion_tokens", incoming.get("max_tokens", max_output))
+    try:
+        max_output = max(64, min(max_output, int(requested_output)))
+    except (TypeError, ValueError):
+        pass
+
+    client_ip = request.client.host if request.client else "unknown"
+    ip_hash = hashlib.sha256((os.getenv("EVOLVE_RATE_LIMIT_SALT", "evolve-rate-limit-v1") + client_ip).encode()).hexdigest()
+    timestamp = now()
+    daily_limit = env_limit("EVOLVE_DAILY_LLM_REQUEST_LIMIT", 30, 1, 1000)
+    minute_limit = env_limit("EVOLVE_PER_MINUTE_LLM_LIMIT", 5, 1, 30)
+    with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        day_start = timestamp.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
+        minute_start = (timestamp - timedelta(minutes=1)).isoformat()
+        daily_count = db.execute("SELECT COUNT(*) FROM llm_usage WHERE created_at>=?", (day_start,)).fetchone()[0]
+        minute_count = db.execute("SELECT COUNT(*) FROM llm_usage WHERE ip_hash=? AND created_at>=?", (ip_hash, minute_start)).fetchone()[0]
+        if daily_count >= daily_limit:
+            raise HTTPException(status_code=429, detail="The site's daily AI request budget has been reached")
+        if minute_count >= minute_limit:
+            raise HTTPException(status_code=429, detail="Too many AI requests; please wait before trying again")
+        db.execute(
+            "INSERT INTO llm_usage(id,ip_hash,model,created_at) VALUES(?,?,?,?)",
+            (str(uuid.uuid4()), ip_hash, model, timestamp.isoformat()),
+        )
+
+    outbound = {
+        "model": model,
+        "messages": messages,
+        "stream": True,
+        "max_completion_tokens": max_output,
+    }
+    if tools:
+        outbound["tools"] = tools
+        outbound["tool_choice"] = incoming.get("tool_choice", "auto")
+    for field in ("temperature", "top_p", "stop"):
+        if field in incoming:
+            outbound[field] = incoming[field]
+
+    client = httpx.AsyncClient(timeout=httpx.Timeout(75.0, connect=10.0))
+    try:
+        upstream_request = client.build_request(
+            "POST",
+            "https://api.openai.com/v1/chat/completions",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json=outbound,
+        )
+        upstream = await client.send(upstream_request, stream=True)
+        if upstream.status_code != 200:
+            status = upstream.status_code
+            await upstream.aread()
+            await upstream.aclose()
+            await client.aclose()
+            if status == 429:
+                raise HTTPException(status_code=503, detail="The AI provider is rate-limiting requests")
+            if status in (401, 403):
+                raise HTTPException(status_code=503, detail="The server's OpenAI credentials need attention")
+            raise HTTPException(status_code=502, detail="The AI provider could not complete the request")
+    except HTTPException:
+        raise
+    except httpx.TimeoutException:
+        await client.aclose()
+        raise HTTPException(status_code=504, detail="The AI provider timed out")
+    except httpx.HTTPError:
+        await client.aclose()
+        raise HTTPException(status_code=502, detail="The AI provider is temporarily unavailable")
+
+    async def stream_response():
+        try:
+            async for chunk in upstream.aiter_raw():
+                yield chunk
+        finally:
+            await upstream.aclose()
+            await client.aclose()
+
+    return StreamingResponse(
+        stream_response(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
 
 
 @app.get("/health")
