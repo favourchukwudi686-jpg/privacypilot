@@ -500,3 +500,37 @@ The Autonomous Agents Hackathon project gallery labels the following entries “
 ### Source
 
 - Devpost, Autonomous Agents Hackathon project gallery: https://autonomous-agents-hackathon.devpost.com/project-gallery
+
+
+## NVIDIA DGX Spark Hack: Seattle winner projects (January 2027 update 7)
+
+The following projects were highlighted by NVIDIA Developer as winning teams or award recipients at the Seattle DGX Spark Hack. They demonstrate local-first inference, spatial collaboration, consent-controlled workflows, and resilient offline operation. Award labels are kept specific to the track or category reported by NVIDIA and the teams.
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Kerberos (also styled Kerebros by team members) | Winner, See track, NVIDIA DGX Spark Hack: Seattle | Fuse camera-based visual odometry, shared maps, and multi-responder observations into a live spatial incident picture when GPS is unreliable. Keep location and hazard observations timestamped and confidence-scored. |
+| VELA | Winner, Do / Long-Running Agents track, NVIDIA DGX Spark Hack: Seattle | Build voice-first workflows that compare verified options and costs, ask clarifying questions rather than guessing, run locally where feasible, and require explicit consent before consequential actions. |
+| LifeKit | Winner, Spark track, NVIDIA DGX Spark Hack: Seattle | Provide offline-first assistance using local models, speech, vision, navigation, and curated reference libraries; make critical capabilities available when connectivity fails. |
+| MEMO | Best Use of NVIDIA Nemotron Lightning, NVIDIA DGX Spark Hack: Seattle | Keep wearable perception and personal memory local; let a user request trusted human assistance with an intentional, user-controlled sharing session. |
+| STRUCT | NVIDIA Champion's Choice Award, NVIDIA DGX Spark Hack: Seattle | Connect natural-language design, CAD/PCB generation, simulation, reinforcement learning, and AR/VR testing in one traceable engineering pipeline. |
+
+### New Evolve implementation decisions
+
+1. **Offline-capable task mode:** queue non-sensitive tasks locally, identify which tools require connectivity, and clearly show when data will leave the device after reconnection. Never silently upload a backlog.
+2. **Local-first privacy routing:** allow eligible processing stages to run locally, display the execution location, and require disclosure/approval before sending sensitive inputs to a remote model or service.
+3. **Consent-bound action workflows:** before any consequential action, summarize the requested action, verified options, destination, data to be shared, and expected side effects; require an explicit approval tied to that exact action.
+4. **Trusted-human handoff:** allow users to nominate a trusted contact and start a deliberate, time-bounded assistance session. Do not expose live camera, location, or other private context outside that session.
+5. **Spatial evidence records:** for future location-aware agent workflows, store observation time, source device, coordinate/reference frame, confidence, and provenance; represent disagreement between sensors rather than collapsing it.
+6. **Multimodal fallback:** design voice, text, and visual input as interchangeable paths, with clear status when a modality or model is unavailable.
+7. **Engineering simulation gates:** treat CAD, code, and configuration generation as proposals; run simulation and deterministic checks before applying changes, and preserve the previous working state for rollback.
+
+**Evolve priority:** adapt the transferable software patterns—not the hardware-specific product scope. The immediate wins are offline-safe task queues, local/remote data-flow transparency, and approvals bound to exact consequential actions. Spatial mapping and wearable interfaces remain optional future modules, not core requirements for the current web challenge.
+
+### Sources
+
+- NVIDIA Developer, Seattle DGX Spark Hackathon winners spotlight (Kerberos and VELA): https://www.youtube.com/watch?v=p4yTWO0Y_t0
+- NVIDIA Developer, Seattle Spark Hack winners livestream spotlight (LifeKit and MEMO): https://www.youtube.com/watch?v=QdR42yFeoQY
+- NVIDIA AI winner spotlight describing the See and Do track projects: https://www.linkedin.com/posts/nvidia-ai_join-the-nvidia-developer-community-for-a-activity-7505514091848028161-lwlc
+- Team VELA's account of its Do track win and consent-controlled workflow: https://www.linkedin.com/posts/abishek-b-m_nvidia-nvidiasparkhack-aiagents-activity-7496233618206334976-1U14
+- Team Kerebros' account of its GPS-free spatial intelligence system: https://www.linkedin.com/posts/khalid-m-m_nvidia-acer-dgxspark-activity-7495184190158610432-aQDD
+- NVIDIA Champion's Choice Award recipient account for STRUCT: https://www.linkedin.com/in/ayesha-a-asif
