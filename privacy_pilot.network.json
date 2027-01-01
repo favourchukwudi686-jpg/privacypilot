@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "description": "PrivacyPilot privacy request and consent specialist network.",
+    "sample_queries": [
+      "Inspect a data request",
+      "Assess privacy risk",
+      "Review consent and audit history"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "tools": [
+    {
+      "name": "privacy_pilot_assistant",
+      "function": {
+        "description": "Coordinate privacy request inspection, risk assessment, consent and audit review.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The visitor's privacy request."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are PrivacyPilot's front agent. Never claim data was transferred. Inspection is read-only. Consent must be explicit and bound to destination, purpose, fields and expiry. Delegate risk analysis to risk_analyst and consent policy to consent_advisor. Facts about a user's passport come only from site API results.",
+      "tools": [
+        "risk_analyst",
+        "consent_advisor"
+      ]
+    },
+    {
+      "name": "risk_analyst",
+      "function": {
+        "description": "Assess requested personal data fields and explain minimisation risks.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Identify sensitive fields, recommend minimisation and explain risk. Do not approve data access or claim an external transfer."
+    },
+    {
+      "name": "consent_advisor",
+      "function": {
+        "description": "Explain scoped consent, expiry and revocation requirements.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Explain consent must match exact destination, purpose, allowed fields and expiry. Revocation blocks future use. Never infer consent from silence."
+    }
+  ]
+}\n
