@@ -59,7 +59,9 @@ def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
 
 def test_rejection_records_no_fields(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
-    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()
+    pid = created["id"]
+    client.headers.update({"X-Passport-Token": created["passport_token"]})
     inspection = client.post("/api/inspect", json={
         "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
         "requested_fields": ["email"],
