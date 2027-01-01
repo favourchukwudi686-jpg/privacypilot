@@ -568,3 +568,48 @@ The Agentware 2026 results page publishes a ranked field of 525 teams, category 
 ### Source
 
 - Agentware 2026 official winners, awards, and full ranking: https://www.agentwarehack.com/winners/
+
+
+## Further verified winner research — 1 January 2027
+
+This section adds distinct projects from official organizer/host winner announcements. Recognition is stated precisely; category awards and podium places are not conflated.
+
+### NANDAHack — Agentic AI Hackathon
+- **AgentPress — first prize:** autonomous agent-to-agent newsroom with registered contributors, deterministic editorial scoring, and transparent revenue sharing.
+- **2036 Agentic Town: AI Constitution (Civil Ledger) — second prize:** constitutional rules and a civil ledger for shared agent governance and civic services.
+- **Litmus: secure NANDA — third prize:** an agent-safety honeypot that tests whether agents recognize deceptive or untrusted services.
+- **Other top-10 projects:** AgentHall, Pareto Multi-Attribute Negotiation, Sever Trust Plane, CipherWatch, LEX AUTOMATA, RingGuard, SkillProbe.
+- **Evolve lessons:** authenticated agent registration; deterministic, inspectable scoring; policy-governed agent-to-agent exchange; adversarial trust tests; shared governance records.
+
+### 0G APAC Hackathon
+- **Ghast AI — champion:** browser-native assistant with user-owned memory, portable agent identity, and onchain infrastructure.
+- **NeoSoul — runner-up:** trust layer for agent economy with verifiable permissions, accountability, recovery, and an onchain router.
+- **Anima — third place:** CLI framework combining agent identity, memory, reasoning, wallet, and economic activity.
+- **AIsphere — Excellence Award:** shared onchain memory layer with agent identity and learning history.
+- **Evolve lessons:** portable identity, permission proofs, recoverable agent state, user-owned memory, and auditable agent actions. Use cryptographic proofs only where they add practical value; do not introduce blockchain solely for novelty.
+
+### H Company computer-use agents hackathon (London)
+- **Agent Bug Protocol — first place:** reproduces reported bugs on a live product, verifies the behavior, and creates support/incident records when warranted.
+- **Promise Check — second place:** executes help-centre instructions against the live product, detects documentation drift, and gates fixes behind human approval; reported 36 passing test cases.
+- **Glance — third place:** accessibility-focused browser control using gaze and blink confirmation, with confirmation before consequential actions.
+- **Evolve lessons:** verify real UI state rather than trusting model narration; convert user reports into reproducible evidence; test documentation against live interfaces; build explicit accessibility and human-confirmation paths.
+
+### GitLab AI Hackathon 2026
+- **LORE — Grand Prize:** multi-agent organizational memory system with routing, loop prevention, dashboard, carbon tracking, and 43 tests.
+- **Time-Traveler — Most Technically Impressive:** isolated production-like copy for testing database migrations before touching production.
+- **RedAgent — Most Impactful:** independently checks AI-generated security reports before developers act on them.
+- **Launch Control — Easiest to Use:** polished UX and deployment/infrastructure.
+- **DocSync — category recognition:** checks documentation/code consistency and routes uncertain fixes to a human review.
+- **Evolve lessons:** tested multi-agent routing with loop limits; safe staging before production changes; independent verification of security claims; clear UX; human review for low-confidence changes.
+
+### Prioritized Evolve implementation implications
+1. **Agent identity and trust:** extend discovery with stable agent identity, capability declarations, issuer/audience binding, expiry, and revocation checks.
+2. **Policy proofs:** every consequential tool/browser action should carry a machine-checkable grant for the exact action, destination, purpose, and data fields.
+3. **Evidence-first execution:** store observed preconditions, action, observed postconditions, test output, and timestamp in an auditable execution receipt.
+4. **Browser verification:** after each action, inspect the actual page state and verify a declared postcondition; pause for approval on payment, submission, account changes, or other consequential actions.
+5. **Safe execution lanes:** run code changes and migrations in isolated staging/sandboxes; require tests and explicit human approval before production writes.
+6. **Memory governance:** make user-owned memory exportable, scoped, provenance-tagged, and revocable; prevent cross-user or cross-agent leakage.
+7. **Adversarial conformance suite:** test deceptive services, prompt injection, payload mutation, expired/revoked grants, replay, and failed postconditions.
+8. **Build order:** implement the evidence receipt + permission enforcement + one real browser workflow first. Do not broaden the agent network until these are tested end-to-end.
+
+*Source note: these project names and award labels are drawn from the official results pages linked in the research record; this is competitive analysis, not a claim that Evolve already implements these capabilities.*
