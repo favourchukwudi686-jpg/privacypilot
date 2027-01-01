@@ -679,3 +679,19 @@ The report also identifies runner-up teams across individual problem spaces: **V
 
 ### Evolve implementation gate
 Build a local synthetic-market / agent-network simulator and an agent reliability report as test tooling. Use them to validate the existing consent and discovery architecture. Keep simulation separate from real financial systems; no real trades, transfers, or account actions should be enabled by this research addition.
+
+
+## Additional verified winner — Agents, Everywhere Hackathon (Valencia, 12 September 2026)
+
+### QuPath AI Assistant — 1st place
+The official Agents, Everywhere showcase lists QuPath AI Assistant as the first-place project. It integrates an agent into QuPath digital-pathology research software. Its demonstration used retrieval-augmented generation and LangChain4j tool calling with a locally hosted GPT-OSS 20B model through Ollama. It connected to a microscope-control system to read live cell counts and execute multi-step workflows from natural language. Crucially, the model could call only explicitly registered tools; application-side validation, movement limits, timeouts, and error handling constrained execution.
+
+### Evolve lessons
+1. **Explicit tool registry:** expose only named, typed tools; do not let an agent invent arbitrary executable operations.
+2. **Local model option:** support a local inference mode for sensitive workloads where practical, while making its performance and hardware limits visible.
+3. **Physical/action bounds:** enforce parameter ranges, rate limits, timeouts, and safe-stop behavior outside the model.
+4. **Live-state grounding:** read current system state from authoritative tools before acting; verify the resulting state after every action.
+5. **Domain adapters:** keep domain-specific integrations behind narrow adapters so the core identity, consent, policy, and audit layers remain reusable.
+
+### Implementation note
+For Evolve, apply these patterns to browser and connector tools first: a strict tool registry, JSON-schema validation, action budgets, timeouts, verified postconditions, and a kill switch. Physical device control is not in scope for the current product.
