@@ -856,3 +856,26 @@ Zurich's official winners page names these winners by focus area without assigni
 - Solo.io, “Celebrating the Winners of the 2026 Hackathon for MCP & AI Agents” (May 6, 2026): https://www.solo.io/blog/celebrating-the-winners-of-the-2026-hackathon-for-mcp-ai-agents
 - Microsoft, “Agents League: Celebrating the Builders Who Made Agents Battle for Glory” (July 17, 2026): https://techcommunity.microsoft.com/blog/educatordeveloperblog/%F0%9F%8F%86-agents-league-celebrating-the-builders-who-made-agents-battle-for-glory/4538007
 - Zurich Insurance, “Agentic AI Hyper Challenge Winners revealed”: https://www.zurich.com/campaigns/zic/agenticai-hyperchallenge
+
+
+## Applied AI Mongolia Agentic Commerce Hackathon — 2026 Top 3
+
+**Competition:** Agentic Commerce Hackathon, Ulaanbaatar, organized by Applied AI Mongolia and the Agentic AI Foundation Ulaanbaatar Chapter. The organizer published the Top 3 after the October 5, 2026 build day. These are the official ranked placements.
+
+1. **Mership Agent — Grand Prize (Team Ээжийн Тек).** A buyer-side agent that takes a natural-language need and budget, compares stores, reads product reviews, and coordinates group orders that each participant approves.
+2. **DEALгүүр — Second place (Team Баян Дата Технологи).** A Mongolian voice-driven shopping agent that searches online stores and Facebook listings, negotiates with a seller agent, then requests user confirmation before payment into a sandbox escrow.
+3. **Sagslay — Third place (Team Gwenchana).** A weekly food-budget planner that checks household inventory, coordinates with store agents over A2A for live prices, and assembles a low-cost basket with a short shopping route.
+
+### Evolve lessons from the winners
+
+- **Intent → discover → decide → authorize → transact → verify:** model consequential workflows as explicit states, not one free-form agent loop.
+- **Negotiation is not authorization:** an agent may compare or negotiate, but must not pay, place an order, or commit another person without a clear, scoped approval.
+- **Group consent must be per participant:** pooled or delegated actions need individual approvals and a shared, inspectable order summary.
+- **Sandbox consequential actions:** test checkout, escrow, refunds, and cancellation against simulated services before any real-world integration.
+- **Use A2A for bounded collaboration:** publish typed agent capabilities and exchange structured offers, inventory, and status rather than untrusted free-form instructions.
+- **Ground plans in current state:** verify inventory, prices, and availability immediately before presenting a final plan; mark stale or unavailable data.
+- **Make the receipt complete:** record the user's intent, constraints, options compared, negotiated terms, approval identity and scope, transaction result, and cancellation/refund status.
+
+**Evolve priority:** reuse this six-stage state machine for high-impact actions across all agents. Keep identity and approval checks in the deterministic execution service; agents can propose a transaction, but only the policy-enforcing executor can commit it.
+
+**Official source:** Applied AI Mongolia, “Agentic Commerce Hackathon, Ulaanbaatar” (results, October 2026): https://www.aai.mn/hackathon/
