@@ -80,9 +80,11 @@ def test_manifest_registers_real_privacy_actions():
 def test_optional_peer_link_is_consent_gated_and_private_by_default():
     manifest = client.get("/agent-manifest.json").json()
     assert manifest["peer_policy"]["mode"] == "open"
-    assert "after the visitor explicitly approves" in manifest["peer_policy"]["note"]
+    assert "metadata-only fetch" in manifest["peer_policy"]["note"]
+    assert "separate explicit visitor approval" in manifest["peer_policy"]["note"]
     network = client.get("/privacy_pilot.network.json").json()
     assert "privacy_rights_advisor" in network["link_slots"]
     front = next(t for t in network["tools"] if t["name"] == "privacy_pilot_assistant")
     assert "privacy_rights_advisor" in front["tools"]
     assert "never include passport IDs" in front["instructions"]
+    assert "public manifest to validate the URL" in front["instructions"]
