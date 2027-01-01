@@ -713,3 +713,33 @@ The other DataHub prize winners and honorable mentions already catalogued elsewh
 
 ### Corrected research note
 The earlier draft of this section used generic descriptions such as “Data quality and lineage agent” and “Metadata discovery assistant” without naming or verifying specific award-winning entries. Those generic entries have been removed. The named projects above are grounded in the official DataHub winner announcement. AWS AI Agent Global winners already listed elsewhere in this blueprint were also not duplicated.
+
+
+## Additional verified winners — Microsoft Agents League 2026
+
+Microsoft's official April 1, 2026 results identify three category champions. These projects are new to this catalogue.
+
+### Creative Apps winner — CodeSonify
+Transforms source code into sound across seven programming languages and five musical styles. The team shipped a web experience with live visualization and MIDI export, an MCP server exposing five tools to GitHub Copilot Agent Mode, and a diff-sonification engine for code review.
+
+**Evolve lessons:** make agent capabilities available through explicit, documented MCP tools; treat tool schemas as contracts; build observable interfaces for agent activity; and ensure integrations remain useful outside one particular host application.
+
+### Reasoning Agents winner — CertPrep Multi-Agent System
+A personalized certification-preparation system with eight specialized agents covering learner profiling, study scheduling, learning-path curation, readiness tracking, mock assessments, and a final booking recommendation. The published write-up reports a three-tier model fallback chain, a 17-rule guardrail pipeline, and 342 automated tests.
+
+**Evolve lessons:** give each agent a narrow responsibility; enforce contracts and guardrails at agent boundaries; use deterministic algorithms for allocation and other rules-based decisions; build fallback behavior; and test failure paths as well as successful runs.
+
+### Enterprise Agents winner — Whatever AI Assistant (WAIA)
+A multi-agent assistant for Microsoft 365 Copilot Chat and Teams. A workflow agent routes requests to specialist HR, IT, or fallback agents; supports retrieval and action workflows; uses OAuth identity passthrough for its MCP server; and includes human approval cards, debug mode, OpenTelemetry, and repeatable infrastructure deployment.
+
+**Evolve lessons:** propagate authenticated user identity to downstream tools; separate read-only answers from external actions; make approval steps visible in the user interface; add trace IDs and end-to-end telemetry; and make deployment repeatable.
+
+### Evolve implementation priorities
+1. Define a typed contract and permission scope for every MCP tool.
+2. Give each specialist agent a declared input/output schema, narrow purpose, and explicit failure behavior.
+3. Add deterministic guardrails and a model/tool fallback policy, with hard limits on retries and total execution cost.
+4. Propagate the authenticated principal and consent grant to every downstream connector; never trust an agent-supplied user identity.
+5. Add trace IDs across agent routing, tool calls, approvals, and verified postconditions.
+6. Expose approval and execution state clearly, and retain a tamper-evident audit trail.
+
+*Recognition note: these are category winners in Microsoft's Agents League announcement, not overall grand-prize claims. The cited engineering figures are as reported by the organizer.*
