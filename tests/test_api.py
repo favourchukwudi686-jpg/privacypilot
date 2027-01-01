@@ -20,6 +20,7 @@ def test_inspection_recommends_minimum_and_never_transmits(tmp_path, monkeypatch
     })
     assert passport.status_code == 201
     pid = passport.json()["id"]
+    client.headers.update({"X-Passport-Token": passport.json()["passport_token"]})
 
     result = client.post("/api/inspect", json={
         "passport_id": pid,
@@ -35,7 +36,9 @@ def test_inspection_recommends_minimum_and_never_transmits(tmp_path, monkeypatch
 
 def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
-    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()
+    pid = created["id"]
+    client.headers.update({"X-Passport-Token": created["passport_token"]})
     inspection = client.post("/api/inspect", json={
         "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
         "requested_fields": ["email", "home_address"],
