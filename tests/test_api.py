@@ -36,18 +36,18 @@ def test_inspection_recommends_minimum_and_never_transmits(tmp_path, monkeypatch
 def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
     pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
-    client.post("/api/inspect", json={
+    inspection = client.post("/api/inspect", json={
         "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
         "requested_fields": ["email", "home_address"],
-    })
+    }).json()
     too_much = client.post("/api/consents", json={
-        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "passport_id": pid, "inspection_id": inspection["inspection_id"], "destination": "EventConnect", "purpose": "registration",
         "approved_fields": ["email", "home_address"], "decision": "approve",
     })
     assert too_much.status_code == 400
 
     approved = client.post("/api/consents", json={
-        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "passport_id": pid, "inspection_id": inspection["inspection_id"], "destination": "EventConnect", "purpose": "registration",
         "approved_fields": ["email"], "decision": "approve",
     })
     assert approved.status_code == 201
@@ -57,8 +57,12 @@ def test_approval_must_match_inspection_and_minimum(tmp_path, monkeypatch):
 def test_rejection_records_no_fields(tmp_path, monkeypatch):
     client = make_client(tmp_path, monkeypatch)
     pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
-    result = client.post("/api/consents", json={
+    inspection = client.post("/api/inspect", json={
         "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "requested_fields": ["email"],
+    }).json()
+    result = client.post("/api/consents", json={
+        "passport_id": pid, "inspection_id": inspection["inspection_id"], "destination": "EventConnect", "purpose": "registration",
         "approved_fields": ["email"], "decision": "reject",
     })
     assert result.status_code == 201
@@ -71,3 +75,23 @@ def test_manifest_is_public_and_declares_consent_boundary(tmp_path, monkeypatch)
     manifest = client.get("/.well-known/agent.json")
     assert manifest.status_code == 200
     assert manifest.json()["policy"]["automatic_data_transfer"] is False
+
+
+def test_consent_cannot_reuse_another_inspection(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    pid = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()["id"]
+    first = client.post("/api/inspect", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "requested_fields": ["email"],
+    }).json()
+    second = client.post("/api/inspect", json={
+        "passport_id": pid, "destination": "OtherSite", "purpose": "newsletter",
+        "requested_fields": ["email"],
+    }).json()
+    attempt = client.post("/api/consents", json={
+        "passport_id": pid, "inspection_id": first["inspection_id"],
+        "destination": "OtherSite", "purpose": "newsletter",
+        "approved_fields": ["email"], "decision": "approve",
+    })
+    assert attempt.status_code == 409
+    assert second["inspection_id"] != first["inspection_id"]
