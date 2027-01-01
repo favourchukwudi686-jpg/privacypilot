@@ -19,9 +19,10 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://privacypilot-web-production.up.railway.app/default-llm/v1",
     "mock": false,
-    "byok_router": "https://api.otari.ai/api/v1"
+    "publisher_funded": true,
+    "byok_router": "https://api.openai.com/v1"
   },
   "allowed_peers": [],
   "peer_policy": {
