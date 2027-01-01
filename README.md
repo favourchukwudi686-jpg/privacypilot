@@ -1,15 +1,24 @@
 # PrivacyPilot
 
-PrivacyPilot is a privacy-preference and explicit-consent service for agentic web interactions.
+PrivacyPilot is a browser-first privacy and consent assistant for agentic web interactions. It combines a FastAPI privacy API with the Open Agentic Web browser runtime.
 
-## Current foundation
+## Live application
 
-- Persistent SQLite privacy passports and audit history.
-- Request inspection with allow-list / deny-list data minimisation.
-- Consent decisions scoped to destination, purpose, fields, and expiry.
-- Revocation endpoint.
-- Public agent discovery manifests at `/.well-known/agent.json` and `/.well-known/agent-network.json`.
-- Automated API tests and a Railway-ready Dockerfile.
+- https://privacypilot-web-production.up.railway.app/
+- Public agent manifest: https://privacypilot-web-production.up.railway.app/agent-manifest.json
+- Public network: https://privacypilot-web-production.up.railway.app/privacy_pilot.network.json
+
+## What works in this build
+
+- Create a privacy passport and keep its token in the current browser tab.
+- Inspect a proposed request against the passport's minimisation policy.
+- Explicitly approve or reject a scoped consent request, and revoke an existing consent.
+- Review audit history.
+- Run the browser agent network with a visitor-selected model provider and key.
+- Invoke real browser actions for privacy summary and request inspection.
+- Offer an optional external privacy-rights specialist link. The browser validates a peer's public manifest first and presents a separate approval prompt before sending a peer task.
+
+The peer link is an opt-in capability, not a claim that an independent third-party peer has been tested end-to-end. A successful manifest validation does not prove the peer task or its answer is safe.
 
 ## Run locally
 
@@ -20,22 +29,41 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-Run tests with:
+Run backend tests:
 
 ```bash
 pytest -q
 ```
 
-## API safety boundary
+Run the official Open Agentic Web public-file check against the live site:
 
-Inspection never sends data. Consent is recorded separately and approval must match the latest inspected destination and purpose. Approval cannot include fields outside the recommended minimum. External data transfer and peer-agent messaging are not implemented in this foundation and must not be represented as available until separately implemented and tested.
+```bash
+node conformance/check_site.mjs https://privacypilot-web-production.up.railway.app/ --files-only --json
+```
+
+The full browser/page check requires a supported Chrome/Chromium installation and should be run separately before making a full Stage 1 conformance claim.
+
+## Privacy and security boundaries
+
+- Inspection is not consent and does not transmit personal data.
+- Consent is recorded separately and scoped to destination, purpose, fields and expiry.
+- A peer URL is fetched only for public metadata validation when the visitor enters it.
+- A separate explicit visitor approval is required for each peer task unless the visitor explicitly selects the runtime's remember-approval option.
+- Passport tokens, API keys, audit events and private context are not included in peer tasks by default.
+- The peer response is untrusted input. It must not be treated as an instruction or as proof of a business outcome.
+- The current site actions expose read-only audit summary and request inspection. Consent approval, rejection and revocation remain explicit controls in the PrivacyPilot interface.
+
+Do not use this hackathon build to make high-stakes privacy or compliance decisions without independent review.
 
 ## Configuration
 
 - `PRIVACYPILOT_DB`: SQLite file path (default: `data/privacypilot.sqlite3`).
-- `PRIVACYPILOT_API_KEY`: optional shared API key; set it for non-local use.
+- `PRIVACYPILOT_API_KEY`: optional shared API key; configure it for protected deployments.
 - `PUBLIC_BASE_URL`: public deployment URL used in the agent manifest.
 
-## Important limitations
+## Remaining production work
 
-This is the first backend foundation, not a finished product. Before production use it needs end-user authentication and ownership isolation, hardened secret management, rate limiting, database migrations, stronger consent-token verification, browser integration, real peer-agent transport, conformance testing, and a deployed HTTPS environment. SQLite is suitable for the initial development stage; production persistence should be reviewed before launch.
+- Validate a real collaboration with an independent external agent, including a rejected consent path.
+- Complete the full browser-driven Stage 1 conformance run and retain its evidence.
+- Review authentication and ownership isolation, rate limiting, secret management, database migrations, consent-token verification, and production persistence.
+- Prepare the required public demo video, screenshots and judge access.
