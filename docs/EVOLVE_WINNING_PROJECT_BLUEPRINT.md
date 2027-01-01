@@ -413,3 +413,55 @@ The following projects were named winners or bonus-award winners in Meta's offic
 ### Official source
 
 - Meta, "Meet the winners of the Meta Global AI Developer Hackathon", November 11, 2026: https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon
+
+
+## Additional verified winners and finalists (January 2027 update 5)
+
+This update adds distinct projects from the Neo4j Relate Hackathon, H Company's Computer-Use Agents Hackathon, Agentware 2026, and the Swarm Alignment Hackathon. Recognition labels below distinguish overall placements, track awards, and research-hackathon prizes.
+
+### Shared context, evidence trails, and browser reliability
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Vine Context | 1st place, Neo4j Relate Hackathon 2026 | Synchronize agent knowledge peer-to-peer; preserve contradictions and decision history rather than silently overwriting competing claims. Test offline edits and conflict resolution. |
+| Karto | Winner-listed, Neo4j Relate Hackathon 2026 | Capture tool-call provenance as a queryable context graph so every conclusion can be traced to the tool result that supports it. |
+| Agent Bug Protocol | 1st place, H Company Computer-Use Agents Hackathon, London 2026 | Reproduce reported defects on a real interface, compare observed behavior with expected behavior, and attach a replayable trace before filing a ticket. |
+| Promise Check | 2nd place, H Company Computer-Use Agents Hackathon, London 2026 | Treat help articles and documented workflows as executable tests against the live product; flag documentation drift and require approval for edits. |
+| Glance | 3rd place, H Company Computer-Use Agents Hackathon, London 2026 | Build accessible computer-use flows with explicit user confirmation before consequential actions. |
+
+### Bounded autonomy and swarm safety
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Copyhold | 1st place, Agentware 2026 | Keep the model away from unrestricted tools: let it fill a strict schema, validate every recipient/action against owner-authorized provenance, and use typed templates for external messages. |
+| prOwl | Best Kill Switch runner-up / partner top-three, Agentware 2026 | Run code and incident workflows in network-isolated sandboxes; verify fixes with tests and AST-aware checks; ensure a kill switch cancels pending work. |
+| Hearth | Best Kill Switch, Agentware 2026 | Make unattended workflows stoppable mid-run, with visible cancellation of queued and in-flight actions. |
+| Too Rational to Resist: Two Lies Can Hijack Frontier LLM Swarms | 1st place, Global track, Swarm Alignment Hackathon 2026 | Test whether deceptive messages can redirect a multi-agent system; monitor group-level intent and coordination, not just individual agent outputs. |
+| Revoked but Not Forgotten | 2nd place, Global track, Swarm Alignment Hackathon 2026 | Test whether revoked agents retain influence through shared state, cached context, or downstream agents; revocation must propagate through the network. |
+| Picking Up the Slack | 3rd place, Global track, Swarm Alignment Hackathon 2026 | Define containment scope for delegated work and prevent sensitive information from leaking across agent boundaries. |
+| Lean-Verified Session Protocols as the Security Boundary of LLM Agent Swarms | 4th place, Global track, Swarm Alignment Hackathon 2026 | Use formally specified session boundaries and verifiable protocol invariants for agent-to-agent communication. |
+| Read-Only Is Not Isolation | 5th place, Global track, Swarm Alignment Hackathon 2026 | Treat shared files, caches, and side channels as possible communication paths; test sandbox isolation rather than assuming read-only access is safe. |
+
+### New Evolve engineering decisions
+
+1. **Provenance graph:** represent each task, agent, tool call, observation, claim, and decision as linked records. Every generated conclusion should resolve to its supporting observations and policy version.
+2. **Conflict-aware shared memory:** synchronize agent findings with explicit authorship, timestamps, and conflict edges. Never erase a disagreement merely because a newer agent update arrived.
+3. **Revocation propagation:** when a passport, consent, agent credential, or delegated capability is revoked, invalidate dependent sessions, cached grants, and downstream delegation tokens.
+4. **Executable documentation checks:** allow users to nominate public workflows/docs for browser-based verification. Record the page state and outcome; do not silently edit source documentation.
+5. **Replayable browser verification:** reproduce a reported issue in a clean session, store steps and observed state, and mark it unresolved if the replay is inconclusive.
+6. **Strict-schema autonomy:** separate model planning from tool execution. Models propose typed actions; deterministic code validates identity, recipient, scope, destination, expiry, and policy before any tool runs.
+7. **Network-isolated remediation:** execute untrusted code and proposed fixes in disposable sandboxes with explicit resource limits and no network by default.
+8. **Real kill switch:** implement cancellation tokens checked before every action and propagate cancellation to queued jobs, browser sessions, and subprocesses. Record whether cancellation completed.
+9. **Swarm-level safety tests:** add red-team scenarios for collusion, deceptive messages, stale/revoked agent influence, shared-state leakage, and unauthorized delegation.
+10. **Accessible approvals:** support clear confirmation paths for keyboard, screen-reader, and alternative-input users without weakening the same policy checks.
+
+**Priority:** fold these lessons into the shared Evidence Bundle, policy state machine, and execution trace. The highest-value immediate changes are revocation propagation, tool-call provenance, replayable browser verification, and a tested kill switch. Do not add peer-to-peer memory or unattended external actions until identity, synchronization, isolation, and audit tests pass.
+
+### Sources
+
+- Neo4j official, Relate Hackathon 2026 winners: https://neo4j.com/blog/graph-database/announcing-the-winners-of-the-relate-hackathon-2026/
+- Relate Hackathon Devpost project gallery (Vine Context and Karto): https://relate.devpost.com/project-gallery
+- H Company official, Computer-Use Agents Hackathon London winners: https://hcompany.ai/newsroom/computer-use-agents-hackathon-london-winners
+- Agentware 2026 official project page, Copyhold: https://www.agentwarehack.com/projects/aw396-copyhold/
+- Agentware 2026 official winners and awards: https://www.agentwarehack.com/winners/
+- Apart Research official, Swarm Alignment Hackathon results: https://apartresearch.com/sprints/swarm-alignment-2026
