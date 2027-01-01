@@ -25,9 +25,9 @@
   },
   "allowed_peers": [],
   "peer_policy": {
-    "mode": "closed",
+    "mode": "open",
     "deny_origins": [],
-    "note": "External peers are disabled until PrivacyPilot implements and verifies cross-origin consent and peer execution."
+    "note": "A peer URL may be contacted only after the visitor explicitly approves the runtime consent prompt. Passport credentials, private context and site actions are never shared with peers by default."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
