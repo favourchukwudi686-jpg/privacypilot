@@ -613,3 +613,41 @@ This section adds distinct projects from official organizer/host winner announce
 8. **Build order:** implement the evidence receipt + permission enforcement + one real browser workflow first. Do not broaden the agent network until these are tested end-to-end.
 
 *Source note: these project names and award labels are drawn from the official results pages linked in the research record; this is competitive analysis, not a claim that Evolve already implements these capabilities.*
+
+
+## Additional verified winners — Microsoft Agent Academy 2026
+
+Official Microsoft Agent Academy results and the Microsoft Power Platform Developer Blog identify the following track winners. These are distinct additions to the Evolve research catalogue.
+
+### Recruit track
+- **Performance Development Assistant — 1st:** converts employee review feedback into a development roadmap grounded in internal skills, mentors, and learning materials, with approval routing for restricted resources.
+- **Meeting Tasks Agent — 2nd:** converts meeting transcripts into structured, actionable tasks.
+- **Conversational AI Agent for Vehicle Insurance Self-Service — 3rd:** guides claim and cancellation journeys using live policy/eligibility data, reusable identity verification, escalation after failed checks, and explicit confirmation for irreversible actions.
+
+### Operative track
+- **VendorGuard — 1st and highest-scoring entry overall:** multi-agent vendor-contract compliance review, with specialist agents evaluating 15 rules across commercial, legal, privacy, SLA, and regulatory dimensions.
+- **Engagement Hub — 2nd:** analyses client documents, creates duplicate-safe engagement records, generates handoff briefs, and routes uncertain cases for human review.
+- **FrostByte AI Advisor — 3rd:** separates read/analysis from write operations using parent and child agents, grounding outputs in live business data.
+
+### Special Ops track
+- **SprintForge — 1st:** turns planning notes and transcripts into structured sprint plans, enriches work items with authoritative documentation, and creates Jira issues through tool integrations.
+- **Calamity Agent — 2nd:** combines live hazard feeds, geospatial services, maps, and authoritative preparedness guidance through a validated MCP tool chain.
+- **Warehouse Picking Agent — 3rd:** exposes validated warehouse operations through an MCP server, with enterprise authentication and structured tool parameters.
+
+### Cowork Collective track
+- **Copilot Cowork Autonomous ITSM Platform — 1st:** applies agentic workflows to IT service management.
+- **Client Kick-off Skill — 2nd:** packages a repeatable client onboarding workflow as an agent skill.
+- **Team Yaito — 3rd:** multi-agent project-management office workflow.
+
+### Evolve lessons from these winners
+1. **Identity verification as reusable policy:** share verified identity context across related workflows, but never let one verification silently authorize a different high-impact action.
+2. **Contract and policy review:** use specialist agents for distinct compliance dimensions, deterministic rulebooks, evidence citations, confidence scores, and a human-review route for uncertain clauses.
+3. **Read/write separation:** keep analysis agents read-only; route mutations through a separate permission-enforcing executor that checks a scoped grant immediately before the write.
+4. **Structured handoffs:** convert transcripts and documents into validated schemas with source provenance, owners, deadlines, and acceptance criteria before creating tasks in external systems.
+5. **MCP/tool-chain validation:** validate every tool input against schemas, authenticate each connector, log correlation IDs, and verify external postconditions after writes.
+6. **Human escalation:** define explicit retry limits and escalation paths for failed identity checks, low-confidence decisions, and irreversible actions.
+7. **Live-data grounding:** for operational workflows, retrieve authoritative current records and preserve timestamps/source references rather than relying on model memory.
+8. **Reusable skills:** package repeatable workflows with declared inputs, permissions, outputs, tests, and failure behavior so other compatible agents can invoke them safely.
+
+### Implementation priority
+Apply these lessons to Evolve's existing privacy-passport and consent architecture: first make scoped grants enforceable at the actual tool-execution boundary, then add a read-only compliance reviewer and a verified browser workflow. Do not claim these capabilities exist until code, automated tests, and a live deployment demonstrate them.
