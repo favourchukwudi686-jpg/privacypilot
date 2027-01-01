@@ -465,3 +465,38 @@ This update adds distinct projects from the Neo4j Relate Hackathon, H Company's 
 - Agentware 2026 official project page, Copyhold: https://www.agentwarehack.com/projects/aw396-copyhold/
 - Agentware 2026 official winners and awards: https://www.agentwarehack.com/winners/
 - Apart Research official, Swarm Alignment Hackathon results: https://apartresearch.com/sprints/swarm-alignment-2026
+
+
+## Additional Devpost winner-listed projects (January 2027 update 6)
+
+The Autonomous Agents Hackathon project gallery labels the following entries “Winner.” The gallery does not expose a consistent overall placement for these entries, so this blueprint records them as winner-listed rather than assigning ranks. These are additional references; they do not imply that Evolve already has these capabilities.
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Barney — AI Wingman | Winner-listed, Autonomous Agents Hackathon | Use agent coordination to prepare context for a human interaction; keep outreach and messaging subject to explicit user approval. |
+| AgentClipz | Winner-listed, Autonomous Agents Hackathon | Convert live event signals into candidate highlights, but require preview and approval before publishing externally. |
+| backoffice.ai | Winner-listed, Autonomous Agents Hackathon | Automate repetitive business operations as bounded workflows with clear task ownership, status, and audit history. |
+| VoiceCoach | Winner-listed, Autonomous Agents Hackathon | Adapt coaching to observed user performance over time; expose the evidence behind feedback and let users control retained history. |
+| AgentForge | Winner-listed, Autonomous Agents Hackathon | Treat agent creation as a repeatable build-and-evaluate pipeline; test each generated agent before making it available to other agents. |
+| CompanyIntel AI | Winner-listed, Autonomous Agents Hackathon | Combine specialist research agents and live sources, with caching, source freshness, and deduplication visible to the user. |
+| Haven | Winner-listed, Autonomous Agents Hackathon | Convert intake conversations into structured records and ranked referrals while protecting sensitive information and preserving human caseworker review. |
+| GuardianEye | Winner-listed, Autonomous Agents Hackathon | Analyze user-submitted suspicious screenshots, calls, or messages and explain scam indicators with evidence and uncertainty. |
+| Lifeline | Winner-listed, Autonomous Agents Hackathon | Design opt-in companion workflows with careful consent, limited retention, and escalation to an appropriate human when risk is detected. |
+| Memo | Winner-listed, Autonomous Agents Hackathon | Track longitudinal changes from user-authorized daily inputs, while making memory inspectable and correctable. |
+| Wingman | Winner-listed, Autonomous Agents Hackathon | Research events and attendees from authorized public sources, but keep applications and first-contact messages behind approval. |
+
+### Additional implementation decisions
+
+1. **Generated-agent certification:** every agent created or imported into Evolve must pass manifest/schema validation, permission review, sandbox tests, and a small behavioral evaluation before publication.
+2. **Source freshness and caching:** research agents should show source timestamps, deduplicate results, and invalidate cached facts when their freshness window expires.
+3. **Publish-after-preview:** external posts, messages, applications, and uploads must have a preview, destination summary, and explicit user approval.
+4. **Sensitive intake minimization:** extract only fields needed for the requested workflow; redact unnecessary personal details from traces and keep referral decisions reviewable.
+5. **Scam-analysis workflow:** accept user-provided evidence, identify observable warning signs, cite the relevant parts of the submission, and avoid presenting a probabilistic assessment as certainty.
+6. **Longitudinal memory controls:** allow users to inspect, correct, export, and delete retained records; store provenance and retention limits with each memory item.
+7. **Human-owned outcomes:** for coaching, casework, networking, and business operations, distinguish agent recommendations from decisions made by the user or responsible professional.
+
+**Evolve priority:** add agent certification and publish-after-preview to the existing trust/evidence roadmap. These generalize across the new examples and strengthen Evolve's core promise: autonomous preparation and execution within user-defined boundaries.
+
+### Source
+
+- Devpost, Autonomous Agents Hackathon project gallery: https://autonomous-agents-hackathon.devpost.com/project-gallery
