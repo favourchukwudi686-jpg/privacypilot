@@ -59,3 +59,19 @@ def test_browser_runtime_and_site_modules_are_served():
         response = client.get(path)
         assert response.status_code == 200, path
         assert len(response.content) > 100, path
+
+
+def test_manifest_registers_real_privacy_actions():
+    manifest = client.get("/agent-manifest.json").json()
+    assert manifest["actions"]["module"] == "./web/site-actions.js"
+    assert set(manifest["actions"]["agentTools"]) == {
+        "get_privacy_summary",
+        "inspect_privacy_request",
+    }
+    assert client.get("/web/site-actions.js").status_code == 200
+    network = client.get("/privacy_pilot.network.json").json()
+    tool_names = {tool.get("name") for tool in network["tools"]}
+    assert {
+        "website_get_privacy_summary",
+        "website_inspect_privacy_request",
+    } <= tool_names
