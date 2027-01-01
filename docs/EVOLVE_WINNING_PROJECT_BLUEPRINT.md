@@ -360,3 +360,56 @@ This update focuses on projects described in organizer/platform winner announcem
 - Microsoft official AI Dev Days Hackathon winners: https://techcommunity.microsoft.com/blog/azure-events/announcing-the-ai-dev-days-hackathon-winners/4513528
 - AWS official AI Agent Global Hackathon winners: https://aws-agent-hackathon.devpost.com/updates/38140-congratulations-to-the-winners-of-the-aws-ai-agent-global-hackathon
 - DataHub official Build with DataHub: The Agent Hackathon winners: https://datahub.com/blog/meet-the-winners-of-build-with-datahub-the-agent-hackathon/
+
+
+## Meta Global AI Developer Hackathon winners (November 2026 update)
+
+The following projects were named winners or bonus-award winners in Meta's official November 11, 2026 announcement. Their placement is recorded accurately; these are not all overall first-place winners.
+
+### Indie track
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| ControlAnything | 1st place, Indie track | Let agents build, deploy, test, and repair device connectors, but expose permissions and test results before granting control. |
+| Gatekeeper | 2nd place, Indie track | Inspect suspicious software packages without executing them; require source-linked evidence and independent checks before blocking installation. |
+| BasementReady | 3rd place, Indie track | Turn visual walkthroughs into structured observations and draft plans, while clearly separating automated screening from official approval. |
+| Nemesis | 4th place, Indie track | Run adversarial simulations, search for failure cases, and require normal-operation regression checks before accepting a fix. |
+| Video2URDF | 5th place, Indie track | Convert video observations into structured models, then replay results against the original evidence to catch poor fits. |
+
+### Startup track
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Punchwalk (Consai) | 1st place, Startup track | Convert inspection footage into timestamped evidence items, assign proposed owners/actions, and require human review when visual proof is weak. |
+| Formwright | 2nd place, Startup track | Generate multi-part designs with independent critic agents and deterministic checks for components, wiring, and firmware. |
+| ORCA by IssueLab | 3rd place, Startup track | Propose changes to a real model, validate geometry/constraints, show before-and-after evidence, and ask a person to approve application. |
+| Voluma | 4th place, Startup track | Make multimodal scientific workflows reproducible with region-level provenance, validation, and correction history. |
+| Glimmer Scope | 5th place, Startup track | Add model introspection and steering diagnostics so users can inspect how model behavior changes. |
+
+### Bonus award winners
+
+| Project | Recognition | Transferable lesson for Evolve |
+|---|---|---|
+| Playtest Agent | Most viral project | Let a browser/game agent reproduce suspected bugs on fresh copies and attach repeatable action traces, screenshots, and state evidence. |
+| Tessa | Best build on open weights | Keep scientific conclusions provisional, preserve case files, and seek independent validation before claiming discoveries. |
+| oqed | Best agentic use-case | Generate alternative code optimizations, retain only candidates that pass correctness and performance tests, and fall back safely when later builds regress. |
+| Synthexis | Best creative build | Prefer local processing for sensitive sensor inputs and ship compact task-specific models when cloud inference is unnecessary. |
+
+### New Evolve implementation decisions from these winners
+
+1. **Untrusted package inspection:** add a dependency-risk workflow that statically inspects packages in isolation, checks provenance and suspicious install scripts, and cites exact evidence. Do not execute unknown package code in the main application environment.
+2. **Replayable browser and UI agents:** persist action sequences, observed page state, screenshots or structured observations, and repeatability checks. A task is complete only when its postcondition is verified.
+3. **Visual evidence ledger:** support timestamped image/video observations linked to each claim, proposed action, owner, and review decision. Weak visual evidence must trigger human review rather than confident automation.
+4. **Simulation before execution:** use disposable environments for browser workflows, code changes, connector generation, and configuration changes. Compare targeted-failure tests with normal-operation regression tests.
+5. **Independent critic and deterministic validators:** pair generative design/planning agents with schema, geometry, security, and correctness checks. A second model opinion is useful but never substitutes for deterministic tests.
+6. **Scientific and analytical case files:** store inputs, transformations, assumptions, measurements, uncertainty, model versions, and validation status. Distinguish candidate findings from confirmed facts.
+7. **Safe optimization loop:** benchmark proposed code or workflow optimizations against correctness tests and a baseline; keep the previous working version and automatically fall back when a later check fails.
+8. **Local-first privacy option:** route sensitive camera, audio, or document processing to local components where practical; disclose which stages still send data to external services.
+9. **Model behavior inspection:** provide model/version metadata, evaluation examples, steering/configuration records, and regression comparisons for user-visible behavior changes.
+10. **Approval with evidence:** present before/after state, the exact proposed change, validation results, and rollback path before a user approves any real-world or irreversible action.
+
+**Priority adjustment:** Evolve should unify these patterns behind a single Evidence Bundle format and a reusable verify-before-commit executor. The same infrastructure can verify browser actions, code changes, package decisions, visual inspections, and data analysis without inventing separate trust rules for every feature.
+
+### Official source
+
+- Meta, "Meet the winners of the Meta Global AI Developer Hackathon", November 11, 2026: https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon
