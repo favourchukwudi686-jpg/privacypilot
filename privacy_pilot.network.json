@@ -72,4 +72,4 @@
       "instructions": "Explain consent must match exact destination, purpose, allowed fields and expiry. Revocation blocks future use. Never infer consent from silence."
     }
   ]
-}\n
+}
