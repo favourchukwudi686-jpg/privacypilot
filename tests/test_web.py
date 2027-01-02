@@ -13,7 +13,9 @@ client = TestClient(app)
 def test_homepage_is_real_browser_application():
     response = client.get("/")
     assert response.status_code == 200
-    assert "PrivacyPilot" in response.text
+    assert "Evolve" in response.text
+    assert "<title>Evolve — Autonomous Privacy Operations</title>" in response.text
+    assert "Mission control" in response.text
     assert 'id="inspect"' in response.text
     assert 'id="approve"' in response.text
 
