@@ -17,13 +17,13 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-APP_NAME = "PrivacyPilot"
+APP_NAME = "Evolve"
 DB_PATH = Path(os.getenv("PRIVACYPILOT_DB", "data/privacypilot.sqlite3"))
 API_KEY = os.getenv("PRIVACYPILOT_API_KEY", "")
 
 app = FastAPI(
     title=APP_NAME,
-    description="Privacy preference, data-minimisation, and explicit-consent API.",
+    description="Evolve privacy operations API for data minimisation, scoped consent and auditable decisions.",
     version="0.1.0",
 )
 
@@ -467,7 +467,7 @@ def consent_history(passport_id: str, x_api_key: str | None = Header(default=Non
 @app.get("/.well-known/agent.json")
 def agent_manifest() -> dict[str, Any]:
     return {
-        "name": "PrivacyPilot",
+        "name": "Evolve",
         "description": "A privacy-preserving agent service for inspecting data requests and enforcing explicit user consent.",
         "url": os.getenv("PUBLIC_BASE_URL", ""),
         "version": "0.1.0",
@@ -482,6 +482,6 @@ def agent_network() -> dict[str, Any]:
     return {
         "name": "PrivacyPilot",
         "version": "0.1.0",
-        "agents": [{"id": "privacy-pilot", "name": "PrivacyPilot", "manifest": "/.well-known/agent.json"}],
+        "agents": [{"id": "evolve-privacy-ops", "name": "Evolve", "manifest": "/.well-known/agent.json"}],
         "communication": {"external_peer_contact_requires_explicit_user_approval": True},
     }
