@@ -106,3 +106,32 @@ def test_consent_cannot_reuse_another_inspection(tmp_path, monkeypatch):
     })
     assert attempt.status_code == 409
     assert second["inspection_id"] != first["inspection_id"]
+
+def test_approved_consent_can_be_revoked_and_is_audited(tmp_path, monkeypatch):
+    client = make_client(tmp_path, monkeypatch)
+    created = client.post("/api/passports", json={"owner_id": "u", "preferences": {}}).json()
+    pid = created["id"]
+    client.headers.update({"X-Passport-Token": created["passport_token"]})
+    inspection = client.post("/api/inspect", json={
+        "passport_id": pid, "destination": "EventConnect", "purpose": "registration",
+        "requested_fields": ["email"],
+    }).json()
+    approved = client.post("/api/consents", json={
+        "passport_id": pid, "inspection_id": inspection["inspection_id"],
+        "destination": "EventConnect", "purpose": "registration",
+        "approved_fields": ["email"], "decision": "approve",
+    }).json()
+
+    revoked = client.post(f"/api/consents/{approved['id']}/revoke")
+    assert revoked.status_code == 200
+    assert revoked.json() == {"id": approved["id"], "status": "revoked"}
+
+    repeated = client.post(f"/api/consents/{approved['id']}/revoke")
+    assert repeated.status_code == 409
+
+    history = client.get(f"/api/passports/{pid}/history").json()
+    assert any(
+        event["type"] == "consent.revoked"
+        and event["details"]["consent_id"] == approved["id"]
+        for event in history["events"]
+    )
