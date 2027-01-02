@@ -6,6 +6,8 @@ on:
     branches: [main]
 jobs:
   test:
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
