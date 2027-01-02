@@ -3,21 +3,22 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131c32;--line:#293653;--muted:#a8b5ce;--text:#f4f7ff;--accent:#7cafff;--green:#77d9ad;--red:#ff8c9b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3154 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:28px 18px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.brand{font-size:22px;font-weight:800;letter-spacing:-.6px}.brand span{color:var(--accent)}.tag{color:var(--green);font-size:12px;border:1px solid #376b5b;padding:5px 9px;border-radius:20px}.hero{margin:30px 0}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-2px;margin:0 0 14px}.hero p{color:var(--muted);max-width:680px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.card{background:linear-gradient(145deg,#17223b,#111a2d);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}.card h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;font-size:13px;color:#c3cde0;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #3a4966;border-radius:9px;background:#0b1427;color:var(--text);font:inherit}textarea{min-height:70px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;gap:8px;align-items:center;color:#dce5f7;font-size:14px;margin:7px 0}.check input{width:auto}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:#081326;font-weight:750;cursor:pointer;margin:8px 6px 0 0}.btn.secondary{background:#263653;color:#eaf1ff}.btn.danger{background:#582a3b;color:#ffe4e8}.btn:disabled{opacity:.5;cursor:wait}.status{padding:10px 12px;border-radius:9px;background:#0c172a;border:1px solid var(--line);margin:10px 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.event{padding:10px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.event strong{display:block}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.agent{display:inline-block;padding:5px 9px;border:1px solid #354663;border-radius:20px;margin:4px 4px 4px 0;font-size:12px}.good{color:var(--green)}.bad{color:var(--red)}footer{color:var(--muted);font-size:12px;margin-top:24px}a{color:var(--accent)}
 
-/* EVOLVE monochrome visual system */
-:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--line:#dedede;--muted:#666666;--text:#111111;--accent:#111111;--green:#222222;--red:#555555}
-body{background:#ffffff!important;color:#111111!important}
-.brand span,.hero h1 span[style],a{color:#111111!important}
-.tag,.agent{color:#111111!important;border-color:#bdbdbd!important;background:#ffffff!important}
-.card{background:#ffffff!important;border-color:#dedede!important;box-shadow:0 4px 18px rgba(0,0,0,.045)}
-label{color:#333333!important}
-input,textarea,select{background:#ffffff!important;color:#111111!important;border-color:#bdbdbd!important}
-.btn{background:#111111!important;color:#ffffff!important}
-.btn.secondary{background:#eeeeee!important;color:#111111!important}
-.btn.danger{background:#333333!important;color:#ffffff!important}
-.status{background:#f7f7f7!important;color:#333333!important;border-color:#dedede!important}
-.muted,.small,footer{color:#666666!important}
-.event{border-color:#e5e5e5!important}
-.good,.bad{color:#222222!important}
+/* EVOLVE pure black-and-white visual system */
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--line:#000000;--muted:#000000;--text:#000000;--accent:#000000;--green:#000000;--red:#000000}
+body{background:#ffffff!important;color:#000000!important}
+.brand span,.hero h1 span[style],a{color:#000000!important}
+.tag,.agent{color:#000000!important;border-color:#000000!important;background:#ffffff!important}
+.card{background:#ffffff!important;border:1px solid #000000!important;box-shadow:none!important}
+label{color:#000000!important}
+input,textarea,select{background:#ffffff!important;color:#000000!important;border:1px solid #000000!important}
+.btn{background:#000000!important;color:#ffffff!important;border:1px solid #000000!important}
+.btn.secondary{background:#ffffff!important;color:#000000!important;border:1px solid #000000!important}
+.btn.danger{background:#000000!important;color:#ffffff!important;border:1px solid #000000!important}
+.status{background:#ffffff!important;color:#000000!important;border:1px solid #000000!important}
+.muted,.small,footer{color:#000000!important}
+.event{border-color:#000000!important}
+.good,.bad{color:#000000!important}
+hr{border-color:#000000!important}
 </style></head><body><main>
 <header><div class="brand">◈ Privacy<span>Pilot</span></div><div class="tag">CONSENT-FIRST AGENT NETWORK</div></header>
 <section class="hero"><h1>Your data.<br><span style="color:var(--accent)">Your permission.</span></h1><p>Give AI agents only the information they need, for the purpose you approve. Inspect requests, set boundaries, revoke access and keep a verifiable audit trail.</p><div><span class="agent">Discovery Agent</span><span class="agent">Risk Analyst</span><span class="agent">Consent Agent</span><span class="agent">Protection Agent</span><span class="agent">Audit Agent</span></div></section>
