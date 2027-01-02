@@ -20,7 +20,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: pytest -q
       - name: Test browser runtime consent boundaries
-        run: node --test tests/runtime-consent.test.js
+        run: node --test tests/runtime-consent.test.js tests/runtime-remote.test.js
       - name: Run official Stage 1 public-file conformance check
         run: |
           node conformance/check_site.mjs https://privacypilot-web-production.up.railway.app/ --files-only --json > /tmp/site-conformance.json || true
