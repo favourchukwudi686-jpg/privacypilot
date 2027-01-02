@@ -14,6 +14,7 @@ from typing import Any
 import httpx
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 APP_NAME = "PrivacyPilot"
@@ -145,6 +146,11 @@ class ConsentDecision(BaseModel):
 class AgentRunRequest(BaseModel):
     passport_id: str
     task: str = Field(min_length=1, max_length=8000)
+
+
+@app.get("/", include_in_schema=False)
+def web_app() -> FileResponse:
+    return FileResponse(Path(__file__).parent / "static" / "index.html", media_type="text/html")
 
 
 @app.get("/health")
