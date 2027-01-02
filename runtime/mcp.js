@@ -37,7 +37,7 @@ export class McpClient {
       if (this.sessionId) headers["Mcp-Session-Id"] = this.sessionId;
 
       // The peer policy saw only this.url, so a redirect fails instead of reaching another origin.
-      const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body), redirect: "error" });
+      const resp = await fetch(this.url, { method: "POST", headers, body: JSON.stringify(body), credentials: "omit", redirect: "error" });
       const sid = resp.headers.get("Mcp-Session-Id");
       if (sid) this.sessionId = sid;
       if (notification) { this.trace?.end(span, { status: "ok", notification: true }); return null; }
