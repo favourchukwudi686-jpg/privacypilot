@@ -89,7 +89,7 @@ def test_optional_peer_link_is_consent_gated_and_private_by_default():
     front = next(t for t in network["tools"] if t["name"] == "privacy_pilot_assistant")
     assert "privacy_rights_advisor" in front["tools"]
     assert "never share passport IDs" in front["instructions"]
-    assert "public manifest to validate the URL" in front["instructions"]
+    assert "obtain explicit approval before each third-party task" in front["instructions"]
 
 
 
