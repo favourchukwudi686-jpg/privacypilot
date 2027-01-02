@@ -18,6 +18,8 @@ def test_homepage_is_real_browser_application():
     assert "Mission control" in response.text
     assert 'id="inspect"' in response.text
     assert 'id="approve"' in response.text
+    assert "async function revoke(consentId)" in response.text
+    assert '/api/consents/"+encodeURIComponent(consentId)+"/revoke' in response.text
 
 
 def test_public_agent_artifacts_are_json_and_cors_enabled():
