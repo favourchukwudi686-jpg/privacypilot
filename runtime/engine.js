@@ -180,12 +180,16 @@ export class Engine {
     return pending;
   }
 
-  // Ask the user to approve contacting another hosted network. Remembers
-  // "always" per origin; defaults to allow when no UI hook is attached (headless).
+  // Ask the user to approve contacting another hosted network. Remembering
+  // approval is explicit and scoped to this origin for this Engine session.
+  // Missing UI is NOT consent: headless and partially mounted clients fail closed.
   async requestConsent(info, composition = null) {
     return this.askVisitor(async () => {
       if (this.consent.get(info.peerOrigin) === "always") return "allow";
-      if (typeof this.onConsent !== "function") return "allow";
+      if (typeof this.onConsent !== "function") {
+        this.trace.note("consent", { peerOrigin: info.peerOrigin, phase: info.phase || info.kind, decision: "denied_no_consent_ui" });
+        return "decline";
+      }
       const decision = await this.onConsent(info);
       if (decision === "always") { this.consent.set(info.peerOrigin, "always"); return "allow"; }
       if (decision === "allow" || decision === "decline") return decision;
@@ -400,8 +404,28 @@ export class Engine {
     }
     let normalized = target;
     if (needsValidation) {
-      // Entering a URL is the developer's explicit request to contact that site
-      // for validation. Persisted links wait for the normal call-consent gate.
+      // A URL entry is not, by itself, permission to contact the destination.
+      // Ask before the metadata-only manifest fetch; task execution requires its
+      // own separate approval later in runner.js.
+      let peerOrigin;
+      try {
+        const parsed = new URL(String(target || "").trim());
+        if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+        peerOrigin = parsed.origin;
+      } catch {
+        throw new Error("Enter a complete http:// or https:// nsDeploy site URL.");
+      }
+      const decision = await this.requestConsent({
+        kind: "network",
+        phase: "validate",
+        peerLabel: "Peer network metadata",
+        peerOrigin,
+        requestText: "Fetch the public agent-manifest.json only to identify the published network. No task, passport data, API key, or private context will be sent.",
+        est: { totalTokens: 0, costText: "metadata only" },
+      }, composition);
+      if (decision !== "allow") {
+        throw new Error(`You declined contact with ${peerOrigin}; the peer manifest was not fetched.`);
+      }
       normalized = await this._normalizeLinkTarget(reference, target);
     } else {
       let parsed;
