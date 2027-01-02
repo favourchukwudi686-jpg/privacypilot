@@ -38,7 +38,7 @@ function installOperatorExperience(engine) {
   const capability=document.createElement("div");
   capability.className="evolve-capabilities";
   capability.setAttribute("aria-live","polite");
-  capability.textContent=engine.actions.catalog({base:engine.top.base,network:engine.top.network.name).length+" connected website tools available";
+  capability.textContent=engine.actions.catalog({base:engine.top.base,network:engine.top.network.name}).length+" connected website tools available";
   banner.append(capability);
 }
 try {
